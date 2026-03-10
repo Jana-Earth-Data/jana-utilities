@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>edgar_data_fact_sheet</title>
+  <style>
+@page { size: A4; margin: 2cm; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #222; max-width: 100%; padding: 0 1em; }
+h1 { font-size: 1.6em; margin-top: 0.8em; margin-bottom: 0.4em; color: #1a3d2e; }
+h2 { font-size: 1.3em; margin-top: 0.8em; margin-bottom: 0.3em; color: #2d5a45; }
+h3 { font-size: 1.1em; margin-top: 0.6em; margin-bottom: 0.25em; }
+table { border-collapse: collapse; margin-bottom: 1em; }
+td { padding: 0.25em 0.5em; vertical-align: middle; }
+p { margin: 0.5em 0; }
+strong { font-weight: 600; }
+hr { border: none; border-top: 1px solid #ddd; margin: 1em 0; }
+small { font-size: 0.85em; color: #555; }
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="border: none;"><tr>
+<td align="left"><img src="file:///Users/willardmechem/Projects/repos/Jana%20Docs/logos/green_logo.png" alt="Jana" width="120"/></td>
+<td align="right">info@jana.earth</td>
+</tr></table>
+
+<hr />
+<h1>EDGAR Data – Fact Sheet</h1>
+<p><em>One-page summary of EDGAR emissions data on the Jana platform. For pipeline and technical details see <a href="../data_source_docs/edgar/EDGAR_PIPELINE.md">EDGAR_PIPELINE.md</a>.</em></p>
+<hr />
+<h2>At a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Provider</strong></td>
+<td>JRC (Joint Research Centre), European Commission</td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td>EDGAR (Emissions Database for Global Atmospheric Research)</td>
+</tr>
+<tr>
+<td><strong>Coverage</strong></td>
+<td>Global emissions, <strong>1970–present</strong></td>
+</tr>
+<tr>
+<td><strong>Resolution</strong></td>
+<td>Country-level totals and <strong>0.1° × 0.1° gridded</strong> data</td>
+</tr>
+<tr>
+<td><strong>Update frequency</strong></td>
+<td>Annual releases</td>
+</tr>
+<tr>
+<td><strong>Gases</strong></td>
+<td>GHGs (CO₂, CH₄, N₂O, AR5 GHG) and air pollutants (NOx, SO₂, PM2.5, PM10, CO, NH3, NMVOC, BC, OC)</td>
+</tr>
+<tr>
+<td><strong>License</strong></td>
+<td>European Commission reuse policy; attribution and citation required</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>What You Get</h2>
+<ul>
+<li><strong>Country totals</strong> — National emissions by country, year, gas, and sector (IPCC taxonomy).</li>
+<li><strong>Grid emissions</strong> — 0.1° × 0.1° gridded GHG and air pollutant data (PostGIS).</li>
+<li><strong>Temporal profiles</strong> — Monthly and hourly allocation factors for disaggregating annual totals.</li>
+<li><strong>Fast-track</strong> — Provisional estimates for the most recent year (t-1).</li>
+<li><strong>Air pollutant totals and grids</strong> — National and gridded NOx, SO₂, PM2.5, PM10, etc.</li>
+</ul>
+<hr />
+<h2>Data Quality</h2>
+<ul>
+<li>Scientifically validated; version and provenance tracked (<code>source_version</code>).</li>
+<li>Consistent methodology across countries and time for comparability.</li>
+<li>Fast-track data is explicitly marked as provisional.</li>
+</ul>
+<hr />
+<h2>Use Cases</h2>
+<ul>
+<li><strong>National and global context</strong> — Compare countries and regions; fill gaps where asset-level data is limited.</li>
+<li><strong>Consistency and comparability</strong> — Top-down estimates to cross-check with bottom-up (e.g. Climate TRACE).</li>
+<li><strong>Historical analysis</strong> — Long time series (1970–present) for trend and policy work.</li>
+<li><strong>Gridded analysis</strong> — Spatial distribution of emissions for mapping and exposure studies.</li>
+</ul>
+<hr />
+<h2>Attribution</h2>
+<p>Use of EDGAR data requires attribution and, for academic use, citation. Example:</p>
+<p><em>Global greenhouse gas emissions data from EDGAR (Emissions Database for Global Atmospheric Research), European Commission Joint Research Centre, https://edgar.jrc.ec.europa.eu/</em></p>
+<p>Jana API responses include appropriate attribution. For citation format see <a href="../data_source_docs/DATA_SOURCES.md">DATA_SOURCES.md</a>.</p>
+<hr />
+<p><em>Source: <a href="../data_source_docs/edgar/EDGAR_PIPELINE.md">EDGAR_PIPELINE.md</a>, <a href="../data_source_docs/DATA_SOURCES.md">DATA_SOURCES.md</a>.</em></p>
+<hr />
+<p align="center"><small>Jana Earth Data Nepal Pvt. Ltd © 2026 · Marketing/edgar_data_fact_sheet.md · 2026-02-09</small></p>
+</body>
+</html>

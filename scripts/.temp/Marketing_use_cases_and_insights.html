@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>use_cases_and_insights</title>
+  <style>
+@page { size: A4; margin: 2cm; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #222; max-width: 100%; padding: 0 1em; }
+h1 { font-size: 1.6em; margin-top: 0.8em; margin-bottom: 0.4em; color: #1a3d2e; }
+h2 { font-size: 1.3em; margin-top: 0.8em; margin-bottom: 0.3em; color: #2d5a45; }
+h3 { font-size: 1.1em; margin-top: 0.6em; margin-bottom: 0.25em; }
+table { border-collapse: collapse; margin-bottom: 1em; }
+td { padding: 0.25em 0.5em; vertical-align: middle; }
+p { margin: 0.5em 0; }
+strong { font-weight: 600; }
+hr { border: none; border-top: 1px solid #ddd; margin: 1em 0; }
+small { font-size: 0.85em; color: #555; }
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="border: none;"><tr>
+<td align="left"><img src="file:///Users/willardmechem/Projects/repos/Jana%20Docs/logos/green_logo.png" alt="Jana" width="120"/></td>
+<td align="right">info@jana.earth</td>
+</tr></table>
+
+<hr />
+<h1>Use Cases and Data Insights</h1>
+<p><em>How Jana’s data supports analysis and where to find example workflows.</em></p>
+<p><strong>Sources:</strong> <a href="about_the_data.md">about_the_data.md</a>, <a href="openaq_data_fact_sheet.md">openaq_data_fact_sheet.md</a>, <a href="climatetrace_data_fact_sheet.md">climatetrace_data_fact_sheet.md</a>, <a href="edgar_data_fact_sheet.md">edgar_data_fact_sheet.md</a>, and the analysis notebooks in <code>notebooks/</code>.</p>
+<hr />
+<h2>Primary use cases</h2>
+<ul>
+<li><strong>ESG reporting and compliance</strong> — Air quality and emissions (asset and country level) for disclosures (e.g. EU CSRD, SEC) and sustainability reports.</li>
+<li><strong>Portfolio and facility footprinting</strong> — Map assets and locations to emissions and air quality; benchmark sectors and regions.</li>
+<li><strong>Public health and exposure</strong> — Use ground-level air quality (OpenAQ) for exposure assessment and trend analysis.</li>
+<li><strong>Research and policy</strong> — Long time series (e.g. EDGAR from 1970), gridded data, and cross-source comparison for studies and policy work.</li>
+<li><strong>Validating environmental claims</strong> — Compare company or facility-level claims against monitored air quality and reported emissions.</li>
+</ul>
+<hr />
+<h2>How the datasets work together</h2>
+<ul>
+<li><strong>OpenAQ</strong> — “What’s in the air” at monitoring sites (exposure).</li>
+<li><strong>Climate TRACE</strong> — “Where emissions come from” at facility and sector level (sources).</li>
+<li><strong>EDGAR</strong> — National and gridded context; consistency across countries and time.</li>
+</ul>
+<p>Jana’s unified API supports <strong>spatial and temporal joins</strong> (e.g. link sensors to nearby facilities and emission grids) and <strong>correlation analysis</strong> (e.g. air quality vs. emissions). See <a href="api_and_developers.md">api_and_developers.md</a> and <a href="about_the_data.md">about_the_data.md</a>.</p>
+<hr />
+<h2>Data insights and example analyses</h2>
+<p>The repo includes <strong>Jupyter notebooks</strong> that show how to work with each source and combine them. Use these for inspiration and to see coverage and patterns.</p>
+<table>
+<thead>
+<tr>
+<th>Notebook</th>
+<th>Content</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenAQ data summary</strong></td>
+<td>Air quality coverage, parameters, and patterns</td>
+<td><code>notebooks/openaq_data_summary.ipynb</code></td>
+</tr>
+<tr>
+<td><strong>Climate TRACE data summary</strong></td>
+<td>Emissions by sector and region; asset-level insights</td>
+<td><code>notebooks/climatetrace_data_summary.ipynb</code>, <code>climatetrace_data_summary_v2.ipynb</code></td>
+</tr>
+<tr>
+<td><strong>EDGAR JRC ingestion</strong></td>
+<td>Global emissions and gridded data usage</td>
+<td><code>notebooks/edgar_jrc_ingestion.ipynb</code></td>
+</tr>
+</tbody>
+</table>
+<p>Run the notebooks in a local or hosted Jupyter environment with access to the Jana API (or sample data). They demonstrate:</p>
+<ul>
+<li>Querying the unified and source-specific APIs.</li>
+<li>Aggregations and simple trend checks.</li>
+<li>Geographic and temporal filtering.</li>
+<li>Data quality and coverage checks.</li>
+</ul>
+<p>For a short “what data we offer” overview, see <a href="about_the_data.md">about_the_data.md</a> and the fact sheets (<a href="openaq_data_fact_sheet.md">OpenAQ</a>, <a href="climatetrace_data_fact_sheet.md">Climate TRACE</a>, <a href="edgar_data_fact_sheet.md">EDGAR</a>).</p>
+<hr />
+<p align="center"><small>Jana Earth Data Nepal Pvt. Ltd © 2026 · Marketing/use_cases_and_insights.md · 2026-02-09</small></p>
+</body>
+</html>

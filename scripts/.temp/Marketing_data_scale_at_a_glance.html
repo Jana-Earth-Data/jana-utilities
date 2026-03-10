@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>data_scale_at_a_glance</title>
+  <style>
+@page { size: A4; margin: 2cm; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #222; max-width: 100%; padding: 0 1em; }
+h1 { font-size: 1.6em; margin-top: 0.8em; margin-bottom: 0.4em; color: #1a3d2e; }
+h2 { font-size: 1.3em; margin-top: 0.8em; margin-bottom: 0.3em; color: #2d5a45; }
+h3 { font-size: 1.1em; margin-top: 0.6em; margin-bottom: 0.25em; }
+table { border-collapse: collapse; margin-bottom: 1em; }
+td { padding: 0.25em 0.5em; vertical-align: middle; }
+p { margin: 0.5em 0; }
+strong { font-weight: 600; }
+hr { border: none; border-top: 1px solid #ddd; margin: 1em 0; }
+small { font-size: 0.85em; color: #555; }
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="border: none;"><tr>
+<td align="left"><img src="file:///Users/willardmechem/Projects/repos/Jana%20Docs/logos/green_logo.png" alt="Jana" width="120"/></td>
+<td align="right">info@jana.earth</td>
+</tr></table>
+
+<hr />
+<h1>Data Scale at a Glance</h1>
+<p><em>High-level scale and coverage of data on the Jana platform. For schema details see <a href="../data_source_docs/DATA_DICTIONARY_README.md">DATA_DICTIONARY_README.md</a>.</em></p>
+<hr />
+<h2>By Source</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Domain</th>
+<th>Key entities</th>
+<th>Approximate scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenAQ</strong></td>
+<td>Air quality</td>
+<td>Locations, sensors, measurements, parameters</td>
+<td>~53K locations, ~150K sensors, <strong>300M+ measurements</strong></td>
+</tr>
+<tr>
+<td><strong>Climate TRACE</strong></td>
+<td>Emissions</td>
+<td>Sectors, countries, assets, emissions</td>
+<td>~26 sectors, ~251 countries, ~1.3M assets, <strong>~53M emissions</strong></td>
+</tr>
+<tr>
+<td><strong>EDGAR</strong></td>
+<td>Emissions</td>
+<td>Country totals, grid emissions, temporal profiles, air pollutants</td>
+<td>National + gridded (0.1°); 1970–present</td>
+</tr>
+<tr>
+<td><strong>Common</strong></td>
+<td>Infrastructure</td>
+<td>S3 sync provenance</td>
+<td>Provenance tracking for raw data</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>What This Enables</h2>
+<ul>
+<li><strong>Air quality</strong> — Global monitoring network with long time series and multiple pollutants.</li>
+<li><strong>Emissions</strong> — Asset-level (Climate TRACE) and national/gridded (EDGAR) for comparison and context.</li>
+<li><strong>Unified access</strong> — One API to query and correlate across these sources.</li>
+</ul>
+<hr />
+<h2>Data Dictionary</h2>
+<p>Full table and field documentation is in the <strong>data dictionary</strong>:</p>
+<ul>
+<li><strong>Human-readable:</strong> <a href="../data_source_docs/DATA_DICTIONARY_README.md">DATA_DICTIONARY_README.md</a></li>
+<li><strong>Machine-readable:</strong> <a href="../data_source_docs/data_dictionary_inventory.json">data_dictionary_inventory.json</a></li>
+</ul>
+<hr />
+<p><em>Source: <a href="../data_source_docs/DATA_DICTIONARY_README.md">DATA_DICTIONARY_README.md</a>, pipeline docs for OpenAQ, Climate TRACE, and EDGAR.</em></p>
+<hr />
+<p align="center"><small>Jana Earth Data Nepal Pvt. Ltd © 2026 · Marketing/data_scale_at_a_glance.md · 2026-02-09</small></p>
+</body>
+</html>

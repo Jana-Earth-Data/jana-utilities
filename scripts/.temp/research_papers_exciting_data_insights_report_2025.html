@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>exciting_data_insights_report_2025</title>
+  <style>
+@page { size: A4; margin: 2cm; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #222; max-width: 100%; padding: 0 1em; }
+h1 { font-size: 1.6em; margin-top: 0.8em; margin-bottom: 0.4em; color: #1a3d2e; }
+h2 { font-size: 1.3em; margin-top: 0.8em; margin-bottom: 0.3em; color: #2d5a45; }
+h3 { font-size: 1.1em; margin-top: 0.6em; margin-bottom: 0.25em; }
+table { border-collapse: collapse; margin-bottom: 1em; }
+td { padding: 0.25em 0.5em; vertical-align: middle; }
+p { margin: 0.5em 0; }
+strong { font-weight: 600; }
+hr { border: none; border-top: 1px solid #ddd; margin: 1em 0; }
+small { font-size: 0.85em; color: #555; }
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="border: none;"><tr>
+<td align="left"><img src="file:///Users/willardmechem/Projects/repos/Jana%20Docs/logos/green_logo.png" alt="Jana" width="120"/></td>
+<td align="right">info@jana.earth</td>
+</tr></table>
+
+<hr />
+<h1>Exciting Data Insights Report</h1>
+<h2>ESG Alternative Data Platform - Creative Analysis</h2>
+<p><strong>Generated:</strong> January 2025<br />
+<strong>Platform:</strong> FinRocket ESG Data Service<br />
+<strong>Report Type:</strong> Cross-Dataset Analysis &amp; Insights</p>
+<hr />
+<h2>Executive Summary</h2>
+<p>This report demonstrates creative insights derived from our comprehensive ESG alternative data platform, combining Climate TRACE emissions data with OpenAQ air quality monitoring data. The analysis reveals fascinating patterns in global greenhouse gas emissions, sector contributions, and geographic distributions that can inform ESG decision-making, risk assessment, and sustainability reporting.</p>
+<h3>Key Findings</h3>
+<ul>
+<li><strong>Power sector dominates</strong>: Accounts for 53.5% of total emissions (1.19 billion tonnes CO₂e monthly)</li>
+<li><strong>Geographic concentration</strong>: China leads with 30.2% of global emissions</li>
+<li><strong>Massive scale</strong>: Tracking 737,769+ unique emitting assets monthly</li>
+<li><strong>Time-series trends</strong>: Monthly emissions averaging ~2.2 billion tonnes CO₂e with observable seasonal patterns</li>
+</ul>
+<hr />
+<h2>Datasets Used</h2>
+<h3>1. Climate TRACE Emissions Data</h3>
+<p><strong>Source:</strong> Climate TRACE (Climate TRACE Coalition)<br />
+<strong>Description:</strong> Asset-level greenhouse gas emissions data with satellite verification</p>
+<p><strong>Key Tables:</strong>
+- <code>climatetrace_assets</code>: 735,872 industrial facilities and emitting assets
+- <code>climatetrace_emissions</code>: 40,472,360 emission records with time-series data
+- <code>climatetrace_sectors</code>: 26 industry sectors (Power, Manufacturing, Agriculture, etc.)
+- <code>climatetrace_countries</code>: 251 countries with geographic metadata</p>
+<p><strong>Data Characteristics:</strong>
+- <strong>Temporal Coverage:</strong> Monthly emissions from August 2024 to July 2025
+- <strong>Geographic Coverage:</strong> Global, with asset-level coordinates
+- <strong>Emission Types:</strong> CO₂, CH₄, N₂O, and CO₂e (CO₂ equivalent)
+- <strong>Data Quality:</strong> Satellite-verified with uncertainty quantification
+- <strong>Update Frequency:</strong> Monthly updates</p>
+<p><strong>Key Fields:</strong>
+- <code>co2e_tonnes</code>: Total CO₂ equivalent emissions (primary metric)
+- <code>co2_tonnes</code>, <code>ch4_tonnes</code>, <code>n2o_tonnes</code>: Individual gas emissions
+- <code>start_time</code>, <code>end_time</code>: Temporal boundaries
+- <code>asset_id</code>: Link to emitting facility
+- <code>temporal_granularity</code>: Monthly or annual aggregation</p>
+<h3>2. OpenAQ Air Quality Data</h3>
+<p><strong>Source:</strong> OpenAQ (Open Air Quality)<br />
+<strong>Description:</strong> Real-time and historical air quality measurements from global monitoring networks</p>
+<p><strong>Key Tables:</strong>
+- <code>openaq_locations</code>: 21,947 monitoring station locations
+- <code>openaq_sensors</code>: 66,965 individual sensors measuring specific parameters
+- <code>openaq_measurements</code>: Time-series air quality measurements
+- <code>openaq_parameters</code>: 30 different air quality parameters (PM2.5, PM10, NO₂, O₃, SO₂, CO, etc.)</p>
+<p><strong>Data Characteristics:</strong>
+- <strong>Temporal Coverage:</strong> Real-time to historical (varies by location)
+- <strong>Geographic Coverage:</strong> Global, with highest density in North America, Europe, and Asia
+- <strong>Parameters:</strong> PM2.5, PM10, NO₂, O₃, SO₂, CO, BC (Black Carbon), and meteorological data
+- <strong>Data Quality:</strong> Government-grade and research-grade sensors with quality flags
+- <strong>Update Frequency:</strong> Real-time to hourly updates</p>
+<p><strong>Key Fields:</strong>
+- <code>value</code>: Measured parameter value
+- <code>measured_at</code>: Timestamp of measurement
+- <code>parameter_name</code>: Type of measurement (pm25, no2, o3, etc.)
+- <code>location_id</code>: Link to monitoring station
+- <code>unit</code>: Measurement units (μg/m³, ppb, ppm)</p>
+<h3>3. Data Integration Approach</h3>
+<p>The analysis combines these datasets using:
+- <strong>Spatial correlation</strong>: PostGIS spatial queries to find emissions sources near monitoring stations
+- <strong>Temporal alignment</strong>: Time-series analysis across both datasets
+- <strong>Cross-dataset insights</strong>: Linking emission sources to measured air quality impacts</p>
+<hr />
+<h2>Analysis Results</h2>
+<h3>1. Top Emitting Sectors (Latest Month)</h3>
+<p><strong>Insight:</strong> The Power sector accounts for over half of all tracked emissions, demonstrating the critical importance of energy sector decarbonization.</p>
+<table>
+<thead>
+<tr>
+<th>Sector</th>
+<th>Assets</th>
+<th>Total CO₂e</th>
+<th>% of Total</th>
+<th>Avg per Asset</th>
+<th>Max Single Emission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power</td>
+<td>9,434</td>
+<td>1.19B tonnes</td>
+<td>53.5%</td>
+<td>125.63K tonnes</td>
+<td>2.90M tonnes</td>
+</tr>
+<tr>
+<td>Buildings</td>
+<td>113,947</td>
+<td>371.03M tonnes</td>
+<td>16.8%</td>
+<td>3.26K tonnes</td>
+<td>1.51M tonnes</td>
+</tr>
+<tr>
+<td>Agriculture</td>
+<td>566,033</td>
+<td>341.74M tonnes</td>
+<td>15.4%</td>
+<td>603.74 tonnes</td>
+<td>1.71M tonnes</td>
+</tr>
+<tr>
+<td>Manufacturing</td>
+<td>17,094</td>
+<td>237.92M tonnes</td>
+<td>10.8%</td>
+<td>13.92K tonnes</td>
+<td>2.53M tonnes</td>
+</tr>
+<tr>
+<td>Waste</td>
+<td>30,352</td>
+<td>78.28M tonnes</td>
+<td>3.5%</td>
+<td>2.58K tonnes</td>
+<td>517.32K tonnes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Observations:</strong>
+- Power sector has highest average emissions per asset (125K tonnes/asset)
+- Agriculture has most assets (566K) but lower per-asset emissions
+- Manufacturing shows highest single-asset emissions (2.53M tonnes)</p>
+<h3>2. Geographic Distribution of Emissions</h3>
+<p><strong>Insight:</strong> China dominates global emissions with 30.2% of total, followed by USA (12.0%) and India (9.3%).</p>
+<table>
+<thead>
+<tr>
+<th>Country</th>
+<th>ISO</th>
+<th>Assets</th>
+<th>Total CO₂e</th>
+<th>% of World</th>
+<th>Avg per Asset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>China</td>
+<td>CHN</td>
+<td>23,472</td>
+<td>668.40M tonnes</td>
+<td>30.19%</td>
+<td>28.48K tonnes</td>
+</tr>
+<tr>
+<td>United States</td>
+<td>USA</td>
+<td>141,473</td>
+<td>266.62M tonnes</td>
+<td>12.04%</td>
+<td>1.88K tonnes</td>
+</tr>
+<tr>
+<td>India</td>
+<td>IND</td>
+<td>22,347</td>
+<td>205.59M tonnes</td>
+<td>9.29%</td>
+<td>9.20K tonnes</td>
+</tr>
+<tr>
+<td>Russia</td>
+<td>RUS</td>
+<td>30,298</td>
+<td>92.81M tonnes</td>
+<td>4.19%</td>
+<td>3.06K tonnes</td>
+</tr>
+<tr>
+<td>Brazil</td>
+<td>BRA</td>
+<td>58,288</td>
+<td>60.29M tonnes</td>
+<td>2.72%</td>
+<td>1.03K tonnes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Observations:</strong>
+- Top 3 countries account for 51.5% of global emissions
+- USA has most assets (141K) but lower per-asset emissions than China
+- China shows highest per-asset emissions (28.48K tonnes/asset)</p>
+<h3>3. Time-Series Trends</h3>
+<p><strong>Insight:</strong> Monthly emissions show variability with latest month (July 2025) showing +4.28% increase from previous month.</p>
+<table>
+<thead>
+<tr>
+<th>Month</th>
+<th>Unique Assets</th>
+<th>Total CO₂e</th>
+<th>Avg CO₂e</th>
+<th>Max CO₂e</th>
+<th>MoM Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-07</td>
+<td>737,769</td>
+<td>2.21B tonnes</td>
+<td>3.00K tonnes</td>
+<td>2.90M tonnes</td>
+<td>+90.85M</td>
+</tr>
+<tr>
+<td>2025-06</td>
+<td>737,776</td>
+<td>2.12B tonnes</td>
+<td>2.88K tonnes</td>
+<td>2.75M tonnes</td>
+<td>-68.88M</td>
+</tr>
+<tr>
+<td>2025-05</td>
+<td>737,776</td>
+<td>2.19B tonnes</td>
+<td>2.97K tonnes</td>
+<td>2.66M tonnes</td>
+<td>-45.09M</td>
+</tr>
+<tr>
+<td>2025-04</td>
+<td>737,776</td>
+<td>2.24B tonnes</td>
+<td>3.03K tonnes</td>
+<td>2.67M tonnes</td>
+<td>-112.86M</td>
+</tr>
+<tr>
+<td>2025-03</td>
+<td>737,776</td>
+<td>2.35B tonnes</td>
+<td>3.19K tonnes</td>
+<td>3.23M tonnes</td>
+<td>+106.05M</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Observations:</strong>
+- Consistent asset count (~737K assets) across months
+- Monthly emissions range from 2.12B to 2.46B tonnes CO₂e
+- Seasonal patterns visible (higher in winter months)
+- Average emissions per asset: ~3K tonnes/month</p>
+<hr />
+<h2>SQL Queries to Regenerate Results</h2>
+<h3>Query 1: Top Emitting Sectors</h3>
+<pre><code class="language-sql">WITH latest_month AS (
+    SELECT MAX(DATE_TRUNC('month', start_time)) AS max_month
+    FROM climatetrace_emissions
+    WHERE start_time IS NOT NULL
+),
+sector_emissions AS (
+    SELECT 
+        s.display_name AS sector_name,
+        s.name AS sector_code,
+        COUNT(DISTINCT e.asset_id) AS asset_count,
+        COUNT(*) AS emission_records,
+        SUM(e.co2e_tonnes) AS total_co2e_tonnes,
+        AVG(e.co2e_tonnes) AS avg_co2e_per_asset,
+        MAX(e.co2e_tonnes) AS max_single_emission,
+        SUM(e.co2_tonnes) AS total_co2,
+        SUM(e.ch4_tonnes) AS total_ch4,
+        SUM(e.n2o_tonnes) AS total_n2o
+    FROM climatetrace_emissions e
+    INNER JOIN climatetrace_assets a ON e.asset_id = a.id
+    INNER JOIN climatetrace_sectors s ON a.sector_id = s.id
+    CROSS JOIN latest_month lm
+    WHERE DATE_TRUNC('month', e.start_time) = lm.max_month
+      AND e.co2e_tonnes IS NOT NULL
+    GROUP BY s.id, s.display_name, s.name
+),
+total_emissions AS (
+    SELECT SUM(total_co2e_tonnes) AS grand_total
+    FROM sector_emissions
+)
+SELECT 
+    se.sector_name,
+    se.sector_code,
+    se.asset_count,
+    se.total_co2e_tonnes,
+    ROUND(100.0 * se.total_co2e_tonnes / te.grand_total, 2) AS pct_of_total,
+    se.avg_co2e_per_asset,
+    se.max_single_emission,
+    se.total_co2,
+    se.total_ch4,
+    se.total_n2o
+FROM sector_emissions se
+CROSS JOIN total_emissions te
+ORDER BY se.total_co2e_tonnes DESC
+LIMIT 15;
+</code></pre>
+<h3>Query 2: Geographic Distribution</h3>
+<pre><code class="language-sql">WITH latest_month AS (
+    SELECT MAX(DATE_TRUNC('month', start_time)) AS max_month
+    FROM climatetrace_emissions
+    WHERE start_time IS NOT NULL
+),
+country_emissions AS (
+    SELECT 
+        c.name AS country_name,
+        c.iso3,
+        c.region,
+        COUNT(DISTINCT e.asset_id) AS asset_count,
+        SUM(e.co2e_tonnes) AS total_co2e_tonnes,
+        AVG(e.co2e_tonnes) AS avg_co2e_per_asset
+    FROM climatetrace_emissions e
+    INNER JOIN climatetrace_assets a ON e.asset_id = a.id
+    INNER JOIN climatetrace_countries c ON a.country_id = c.id
+    CROSS JOIN latest_month lm
+    WHERE DATE_TRUNC('month', e.start_time) = lm.max_month
+      AND e.co2e_tonnes IS NOT NULL
+    GROUP BY c.id, c.name, c.iso3, c.region
+)
+SELECT 
+    country_name,
+    iso3,
+    region,
+    asset_count,
+    total_co2e_tonnes,
+    avg_co2e_per_asset,
+    ROUND(100.0 * total_co2e_tonnes / SUM(total_co2e_tonnes) OVER (), 2) AS pct_of_world
+FROM country_emissions
+ORDER BY total_co2e_tonnes DESC
+LIMIT 20;
+</code></pre>
+<h3>Query 3: Time-Series Trends</h3>
+<pre><code class="language-sql">SELECT 
+    DATE_TRUNC('month', start_time) AS month,
+    COUNT(DISTINCT asset_id) AS unique_assets,
+    SUM(co2e_tonnes) AS total_co2e,
+    AVG(co2e_tonnes) AS avg_co2e,
+    MAX(co2e_tonnes) AS max_co2e,
+    LAG(SUM(co2e_tonnes)) OVER (ORDER BY DATE_TRUNC('month', start_time)) AS prev_month_total,
+    SUM(co2e_tonnes) - LAG(SUM(co2e_tonnes)) OVER (ORDER BY DATE_TRUNC('month', start_time)) AS month_over_month_change
+FROM climatetrace_emissions
+WHERE start_time IS NOT NULL
+  AND co2e_tonnes IS NOT NULL
+GROUP BY DATE_TRUNC('month', start_time)
+ORDER BY month DESC
+LIMIT 12;
+</code></pre>
+<h3>Query 4: Sector Analysis with Monitoring Coverage</h3>
+<pre><code class="language-sql">SELECT 
+    s.display_name AS sector,
+    COUNT(DISTINCT a.id) AS asset_count,
+    SUM(a.latest_co2e_tonnes) AS total_co2e_tonnes,
+    AVG(a.latest_co2e_tonnes) AS avg_co2e_tonnes,
+    COUNT(DISTINCT CASE 
+        WHEN EXISTS (
+            SELECT 1 FROM openaq_locations ol
+            WHERE ol.geometry IS NOT NULL
+              AND a.geometry IS NOT NULL
+              AND ST_DWithin(
+                  ST_Transform(a.geometry, 3857),
+                  ST_Transform(ol.geometry, 3857),
+                  50000  -- 50km
+              )
+        ) THEN a.id
+    END) AS assets_with_nearby_monitoring,
+    ROUND(
+        100.0 * COUNT(DISTINCT CASE 
+            WHEN EXISTS (
+                SELECT 1 FROM openaq_locations ol
+                WHERE ol.geometry IS NOT NULL
+                  AND a.geometry IS NOT NULL
+                  AND ST_DWithin(
+                      ST_Transform(a.geometry, 3857),
+                      ST_Transform(ol.geometry, 3857),
+                      50000
+                  )
+            ) THEN a.id
+        END) / NULLIF(COUNT(DISTINCT a.id), 0),
+        2
+    ) AS monitoring_coverage_pct
+FROM climatetrace_assets a
+INNER JOIN climatetrace_sectors s ON a.sector_id = s.id
+WHERE a.latest_co2e_tonnes IS NOT NULL
+  AND a.geometry IS NOT NULL
+GROUP BY s.display_name
+ORDER BY total_co2e_tonnes DESC;
+</code></pre>
+<hr />
+<h2>Generating Results Using eko-client-python</h2>
+<p>The <code>eko-client-python</code> library provides a clean Python interface to access the same data through the Unified API. Here are code examples to generate similar insights:</p>
+<h3>Installation</h3>
+<pre><code class="language-bash">pip install eko-client
+# Or from source
+cd eko-client-python
+pip install -e .
+</code></pre>
+<h3>Example 1: Get Sector-Level Emissions Data</h3>
+<pre><code class="language-python">from eko_client import EkoUserClient
+from datetime import datetime, timedelta
+import pandas as pd
+
+# Initialize client
+client = EkoUserClient(
+    base_url=&quot;http://localhost:8000&quot;,
+    token=&quot;your-token-here&quot;
+    # Or use username/password:
+    # username=&quot;your-username&quot;,
+    # password=&quot;your-password&quot;
+)
+
+# Get latest month's emissions by sector
+# First, get sectors
+sectors = client.get_climatetrace_sectors(limit=100)
+sector_list = [s['name'] for s in sectors.get('results', [])]
+
+# Get emissions for latest month
+latest_month = datetime.now().replace(day=1)  # First day of current month
+date_from = latest_month - timedelta(days=32)  # Previous month
+date_to = latest_month
+
+# Get emissions data
+emissions_data = []
+for sector in sector_list[:10]:  # Top 10 sectors
+    emissions = client.get_climatetrace_emissions(
+        sector=sector,
+        date_from=date_from,
+        date_to=date_to,
+        limit=10000
+    )
+
+    if emissions.get('results'):
+        total_co2e = sum(e.get('co2e_tonnes', 0) for e in emissions['results'])
+        asset_count = len(set(e.get('asset_id') for e in emissions['results']))
+
+        emissions_data.append({
+            'sector': sector,
+            'total_co2e_tonnes': total_co2e,
+            'asset_count': asset_count,
+            'avg_per_asset': total_co2e / asset_count if asset_count &gt; 0 else 0
+        })
+
+# Create DataFrame and analyze
+df = pd.DataFrame(emissions_data)
+df = df.sort_values('total_co2e_tonnes', ascending=False)
+df['pct_of_total'] = (df['total_co2e_tonnes'] / df['total_co2e_tonnes'].sum() * 100).round(2)
+
+print(&quot;Top Emitting Sectors:&quot;)
+print(df.head(10).to_string(index=False))
+</code></pre>
+<h3>Example 2: Geographic Distribution Analysis</h3>
+<pre><code class="language-python">from eko_client import EkoUserClient
+from datetime import datetime, timedelta
+import pandas as pd
+
+client = EkoUserClient(
+    base_url=&quot;http://localhost:8000&quot;,
+    token=&quot;your-token-here&quot;
+)
+
+# Get countries
+countries = client.get_climatetrace_countries(limit=300)
+country_codes = [c.get('iso3') for c in countries.get('results', [])]
+
+# Get latest month emissions by country
+latest_month = datetime.now().replace(day=1)
+date_from = latest_month - timedelta(days=32)
+date_to = latest_month
+
+country_emissions = []
+for country_code in country_codes[:20]:  # Top 20 countries
+    emissions = client.get_climatetrace_emissions(
+        country_code=country_code,
+        date_from=date_from,
+        date_to=date_to,
+        limit=10000
+    )
+
+    if emissions.get('results'):
+        total_co2e = sum(e.get('co2e_tonnes', 0) for e in emissions['results'])
+        asset_count = len(set(e.get('asset_id') for e in emissions['results']))
+
+        country_emissions.append({
+            'country_code': country_code,
+            'total_co2e_tonnes': total_co2e,
+            'asset_count': asset_count
+        })
+
+# Analyze
+df = pd.DataFrame(country_emissions)
+df = df.sort_values('total_co2e_tonnes', ascending=False)
+df['pct_of_world'] = (df['total_co2e_tonnes'] / df['total_co2e_tonnes'].sum() * 100).round(2)
+
+print(&quot;Geographic Distribution:&quot;)
+print(df.head(20).to_string(index=False))
+</code></pre>
+<h3>Example 3: Time-Series Analysis</h3>
+<pre><code class="language-python">from eko_client import EkoUserClient
+from datetime import datetime, timedelta
+import pandas as pd
+
+client = EkoUserClient(
+    base_url=&quot;http://localhost:8000&quot;,
+    token=&quot;your-token-here&quot;
+)
+
+# Get monthly emissions for past 12 months
+monthly_data = []
+for i in range(12):
+    month_start = datetime.now().replace(day=1) - timedelta(days=30*i)
+    month_end = month_start + timedelta(days=32)
+
+    emissions = client.get_climatetrace_emissions(
+        date_from=month_start,
+        date_to=month_end,
+        limit=100000  # Adjust based on data volume
+    )
+
+    if emissions.get('results'):
+        total_co2e = sum(e.get('co2e_tonnes', 0) for e in emissions['results'])
+        unique_assets = len(set(e.get('asset_id') for e in emissions['results']))
+        avg_co2e = total_co2e / len(emissions['results']) if emissions['results'] else 0
+
+        monthly_data.append({
+            'month': month_start.strftime('%Y-%m'),
+            'total_co2e': total_co2e,
+            'unique_assets': unique_assets,
+            'avg_co2e': avg_co2e
+        })
+
+# Create DataFrame
+df = pd.DataFrame(monthly_data)
+df = df.sort_values('month')
+df['mom_change'] = df['total_co2e'].diff()
+df['mom_pct_change'] = (df['total_co2e'].pct_change() * 100).round(2)
+
+print(&quot;Monthly Emission Trends:&quot;)
+print(df.to_string(index=False))
+</code></pre>
+<h3>Example 4: Cross-Dataset Correlation (Emissions + Air Quality)</h3>
+<pre><code class="language-python">from eko_client import EkoUserClient
+from datetime import datetime, timedelta
+import pandas as pd
+
+client = EkoUserClient(
+    base_url=&quot;http://localhost:8000&quot;,
+    token=&quot;your-token-here&quot;
+)
+
+# Get unified data combining emissions and air quality
+# This uses the unified API endpoint
+unified_data = client.get_data(
+    sources=[&quot;climatetrace&quot;, &quot;openaq&quot;],
+    location_bbox=[-74.1, 40.6, -73.9, 40.8],  # Example: NYC area
+    date_from=datetime.now() - timedelta(days=30),
+    date_to=datetime.now(),
+    parameters=[&quot;co2e&quot;, &quot;pm25&quot;, &quot;no2&quot;],
+    correlation_analysis=True,
+    limit=10000
+)
+
+# Extract emissions and air quality data
+emissions = unified_data.get('data', {}).get('emissions', [])
+air_quality = unified_data.get('data', {}).get('air_quality', [])
+
+# Get correlations if available
+correlations = unified_data.get('correlations', {})
+if correlations:
+    print(&quot;Cross-Source Correlations:&quot;)
+    for corr in correlations.get('spatial', []):
+        print(f&quot;  {corr.get('parameter1')} vs {corr.get('parameter2')}: &quot;
+              f&quot;{corr.get('correlation_coefficient', 0):.3f} &quot;
+              f&quot;(p={corr.get('p_value', 0):.4f})&quot;)
+
+# Analyze spatial correlation
+print(f&quot;\nFound {len(emissions)} emission records&quot;)
+print(f&quot;Found {len(air_quality)} air quality measurements&quot;)
+</code></pre>
+<h3>Example 5: Using Async for Large Queries</h3>
+<pre><code class="language-python">import asyncio
+from eko_client import EkoUserClient
+from datetime import datetime, timedelta
+
+async def get_large_dataset():
+    client = EkoUserClient(
+        base_url=&quot;http://localhost:8000&quot;,
+        token=&quot;your-token-here&quot;
+    )
+
+    # Use async methods for better performance
+    emissions = await client.get_climatetrace_emissions_async(
+        date_from=datetime(2024, 1, 1),
+        date_to=datetime(2024, 12, 31),
+        limit=100000
+    )
+
+    air_quality = await client.get_openaq_measurements_async(
+        date_from=datetime(2024, 1, 1),
+        date_to=datetime(2024, 12, 31),
+        limit=100000
+    )
+
+    # Process data
+    print(f&quot;Retrieved {len(emissions.get('results', []))} emission records&quot;)
+    print(f&quot;Retrieved {len(air_quality.get('results', []))} air quality measurements&quot;)
+
+    await client.close_async()
+
+# Run async function
+asyncio.run(get_large_dataset())
+</code></pre>
+<h3>Example 6: Export Data for Analysis</h3>
+<pre><code class="language-python">from eko_client import EkoUserClient
+import time
+
+client = EkoUserClient(
+    base_url=&quot;http://localhost:8000&quot;,
+    token=&quot;your-token-here&quot;
+)
+
+# Create export
+export = client.create_export(
+    format=&quot;csv&quot;,
+    query={
+        &quot;sources&quot;: [&quot;climatetrace&quot;],
+        &quot;date_from&quot;: &quot;2024-01-01T00:00:00Z&quot;,
+        &quot;date_to&quot;: &quot;2024-12-31T23:59:59Z&quot;,
+        &quot;parameters&quot;: [&quot;co2e&quot;]
+    },
+    compression=&quot;gzip&quot;
+)
+
+export_id = export['export_id']
+print(f&quot;Export created: {export_id}&quot;)
+
+# Wait for completion
+while True:
+    status = client.get_export_status(export_id)
+    if status['status'] == 'completed':
+        break
+    print(f&quot;Status: {status['status']}&quot;)
+    time.sleep(5)
+
+# Download export
+data = client.download_export(export_id)
+with open('emissions_export.csv.gz', 'wb') as f:
+    f.write(data)
+
+print(&quot;Export downloaded successfully&quot;)
+</code></pre>
+<hr />
+<h2>Running the Analysis via Django Management Command</h2>
+<p>The analysis can also be run directly using the Django management command:</p>
+<pre><code class="language-bash"># From within the Docker container
+docker-compose exec web python manage.py exciting_data_query
+
+# Or if running locally with Django setup
+cd fr-data-service
+python manage.py exciting_data_query
+</code></pre>
+<p>This command executes all three queries and displays formatted results in the terminal.</p>
+<hr />
+<h2>Business Applications</h2>
+<h3>For ESG Analysts</h3>
+<ul>
+<li><strong>Sector Benchmarking</strong>: Compare company emissions against sector averages</li>
+<li><strong>Geographic Risk Assessment</strong>: Identify high-emission regions for portfolio analysis</li>
+<li><strong>Trend Analysis</strong>: Track emission changes over time for compliance reporting</li>
+</ul>
+<h3>For Investors</h3>
+<ul>
+<li><strong>Portfolio Carbon Footprint</strong>: Calculate total emissions exposure by sector/country</li>
+<li><strong>ESG Risk Scoring</strong>: Use sector and geographic data for risk assessment</li>
+<li><strong>Impact Measurement</strong>: Quantify environmental impact of investments</li>
+</ul>
+<h3>For Companies</h3>
+<ul>
+<li><strong>Peer Comparison</strong>: Benchmark against sector and geographic averages</li>
+<li><strong>Compliance Reporting</strong>: Generate data for ESG disclosures (TCFD, CSRD, SEC)</li>
+<li><strong>Target Setting</strong>: Use trend data to set realistic emission reduction targets</li>
+</ul>
+<h3>For Researchers</h3>
+<ul>
+<li><strong>Climate Science</strong>: Support climate modeling and research</li>
+<li><strong>Policy Analysis</strong>: Evaluate effectiveness of emission reduction policies</li>
+<li><strong>Methodology Development</strong>: Improve emission estimation methods</li>
+</ul>
+<hr />
+<h2>Technical Notes</h2>
+<h3>Database Requirements</h3>
+<ul>
+<li>PostgreSQL 16+ with PostGIS extension</li>
+<li>Spatial indexes on geometry fields for performance</li>
+<li>Proper indexing on temporal and foreign key fields</li>
+</ul>
+<h3>Performance Considerations</h3>
+<ul>
+<li>Queries use CTEs (Common Table Expressions) for optimization</li>
+<li>Window functions for time-series analysis</li>
+<li>Spatial queries use PostGIS ST_DWithin for efficient distance calculations</li>
+<li>Consider partitioning large tables by date for better performance</li>
+</ul>
+<h3>Data Quality</h3>
+<ul>
+<li>All queries filter for non-null values where appropriate</li>
+<li>Latest month is dynamically calculated to ensure current data</li>
+<li>Percentage calculations use window functions to avoid subqueries</li>
+</ul>
+<hr />
+<h2>Conclusion</h2>
+<p>This analysis demonstrates the power of combining multiple environmental datasets to generate actionable ESG insights. The ability to analyze emissions by sector, geography, and time provides a comprehensive view of global environmental impact that can inform decision-making across multiple stakeholders.</p>
+<p>The integration of Climate TRACE emissions data with OpenAQ air quality monitoring creates opportunities for:
+- <strong>Spatial correlation analysis</strong>: Linking emission sources to measured air quality impacts
+- <strong>Temporal trend analysis</strong>: Understanding seasonal and long-term patterns
+- <strong>Cross-dataset validation</strong>: Using multiple sources to verify and enhance data quality</p>
+<p>These insights are valuable for ESG reporting, investment analysis, risk management, and policy development.</p>
+<hr />
+<h2>Appendix: Data Dictionary</h2>
+<h3>Climate TRACE Tables</h3>
+<p><strong>climatetrace_assets</strong>
+- <code>id</code>: Primary key
+- <code>climatetrace_id</code>: Unique Climate TRACE identifier
+- <code>asset_name</code>: Facility name
+- <code>asset_type</code>: Type classification
+- <code>sector_id</code>: Foreign key to sectors table
+- <code>country_id</code>: Foreign key to countries table
+- <code>latitude</code>, <code>longitude</code>: Geographic coordinates
+- <code>geometry</code>: PostGIS geometry field
+- <code>latest_co2e_tonnes</code>: Cached latest emission value</p>
+<p><strong>climatetrace_emissions</strong>
+- <code>id</code>: Primary key
+- <code>asset_id</code>: Foreign key to assets table
+- <code>climatetrace_id</code>: Unique emission record identifier
+- <code>start_time</code>, <code>end_time</code>: Temporal boundaries
+- <code>co2e_tonnes</code>: CO₂ equivalent emissions (primary metric)
+- <code>co2_tonnes</code>, <code>ch4_tonnes</code>, <code>n2o_tonnes</code>: Individual gas emissions
+- <code>temporal_granularity</code>: Monthly or annual</p>
+<p><strong>climatetrace_sectors</strong>
+- <code>id</code>: Primary key
+- <code>climatetrace_id</code>: Sector identifier
+- <code>name</code>: Sector code
+- <code>display_name</code>: Human-readable name</p>
+<p><strong>climatetrace_countries</strong>
+- <code>id</code>: Primary key
+- <code>iso3</code>: ISO 3166-1 alpha-3 country code
+- <code>name</code>: Country name
+- <code>region</code>: Geographic region</p>
+<h3>OpenAQ Tables</h3>
+<p><strong>openaq_locations</strong>
+- <code>id</code>: Primary key
+- <code>openaq_id</code>: Unique OpenAQ location identifier
+- <code>name</code>: Location name
+- <code>country_code</code>: ISO country code
+- <code>latitude</code>, <code>longitude</code>: Geographic coordinates
+- <code>geometry</code>: PostGIS geometry field
+- <code>is_monitor</code>: Boolean flag for monitoring stations</p>
+<p><strong>openaq_sensors</strong>
+- <code>id</code>: Primary key
+- <code>openaq_id</code>: Unique sensor identifier
+- <code>location_id</code>: Foreign key to locations table
+- <code>parameter_id</code>: Foreign key to parameters table</p>
+<p><strong>openaq_measurements</strong>
+- <code>id</code>: Primary key
+- <code>sensor_id</code>: Foreign key to sensors table
+- <code>location_id</code>: Denormalized location reference
+- <code>value</code>: Measured value
+- <code>measured_at</code>: Timestamp
+- <code>parameter_name</code>: Denormalized parameter name</p>
+<p><strong>openaq_parameters</strong>
+- <code>id</code>: Primary key
+- <code>openaq_id</code>: Parameter identifier
+- <code>name</code>: Parameter code (pm25, no2, etc.)
+- <code>display_name</code>: Human-readable name
+- <code>units</code>: Measurement units</p>
+<hr />
+<p><strong>Report Generated:</strong> January 2025<br />
+<strong>Data Source:</strong> FinRocket ESG Data Service<br />
+<strong>Contact:</strong> For questions or additional analysis, contact the data team.</p>
+<hr />
+<p align="center"><small>Jana Earth Data Nepal Pvt. Ltd © 2026 · research_papers/exciting_data_insights_report_2025.md · 2026-02-09</small></p>
+</body>
+</html>

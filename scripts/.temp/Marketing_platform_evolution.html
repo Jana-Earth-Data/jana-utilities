@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>platform_evolution</title>
+  <style>
+@page { size: A4; margin: 2cm; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #222; max-width: 100%; padding: 0 1em; }
+h1 { font-size: 1.6em; margin-top: 0.8em; margin-bottom: 0.4em; color: #1a3d2e; }
+h2 { font-size: 1.3em; margin-top: 0.8em; margin-bottom: 0.3em; color: #2d5a45; }
+h3 { font-size: 1.1em; margin-top: 0.6em; margin-bottom: 0.25em; }
+table { border-collapse: collapse; margin-bottom: 1em; }
+td { padding: 0.25em 0.5em; vertical-align: middle; }
+p { margin: 0.5em 0; }
+strong { font-weight: 600; }
+hr { border: none; border-top: 1px solid #ddd; margin: 1em 0; }
+small { font-size: 0.85em; color: #555; }
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="border: none;"><tr>
+<td align="left"><img src="file:///Users/willardmechem/Projects/repos/Jana%20Docs/logos/green_logo.png" alt="Jana" width="120"/></td>
+<td align="right">info@jana.earth</td>
+</tr></table>
+
+<hr />
+<h1>Platform Evolution</h1>
+<p><em>How we build and improve the Jana platform — lessons that shape our architecture and operations.</em></p>
+<p><strong>Source:</strong> <a href="../lessons_learned.md">lessons_learned.md</a>.</p>
+<hr />
+<h2>How we operate</h2>
+<ul>
+<li><strong>Checkpoint-driven runbooks</strong> — Every major step has a verify checkpoint with expected values. We don’t proceed if something doesn’t match; that avoids wrong state and long debug sessions.</li>
+<li><strong>Two-stage ingestion</strong> — We always do <strong>Source → Our storage → Database</strong>. That gives resumability, checkpointing, and protection from upstream rate limits and network failures.</li>
+<li><strong>Institutional knowledge</strong> — We capture lessons in a single place and review them before new data sources or big changes. That keeps patterns consistent and avoids repeating mistakes.</li>
+</ul>
+<hr />
+<h2>Design choices that stuck</h2>
+<ul>
+<li><strong>Manifest and queues</strong> — We track what’s been synced and what’s been processed (e.g. file-level manifest, location-level queue). That enables “mark empty complete,” reconciliation, and resumable runs.</li>
+<li><strong>COPY over row-by-row</strong> — For bulk inserts we use PostgreSQL COPY (or equivalent bulk patterns) instead of row-by-row inserts. That gave large speedups (e.g. 10–50x in our measurements).</li>
+<li><strong>Workers that claim from the database</strong> — For bulk ingestion, workers pull work from a <strong>database queue</strong>, not only from the message broker. So we can scale workers and restart without losing track of progress.</li>
+<li><strong>Don’t delete scripts — parameterize them</strong> — One-off scripts often get reused. We add parameters (e.g. <code>--year</code>) and keep them in <code>scripts/</code> instead of deleting.</li>
+</ul>
+<hr />
+<h2>Adding new data sources</h2>
+<p>When we add a new source, we:</p>
+<ol>
+<li>Document the source’s structure and API/S3 layout.</li>
+<li>Introduce a manifest (or equivalent) to track file-level completion.</li>
+<li>Implement two-stage ingestion (source → our S3 → database).</li>
+<li>Use a processing queue with a clear “target” (e.g. year) and a step to mark empty items complete.</li>
+<li>Add verification to compare source vs. our data.</li>
+<li>Write a runbook with checkpoints.</li>
+<li>Update the data dictionary and API docs.</li>
+</ol>
+<p>This keeps new integrations consistent with how OpenAQ, Climate TRACE, and EDGAR are run and monitored.</p>
+<hr />
+<h2>What this means for you</h2>
+<ul>
+<li><strong>Stable patterns</strong> — Resumable jobs, checkpoints, and raw storage are standard so behavior is predictable.</li>
+<li><strong>Fewer surprises</strong> — Lessons are documented and reused so we avoid known pitfalls (e.g. assuming “completed” means all years, or using the wrong sync method).</li>
+<li><strong>Continuous improvement</strong> — We log “oops” and “aha” moments and feed them back into runbooks, code, and design.</li>
+</ul>
+<p>For the full list of lessons, operational details, and checklists, see <a href="../lessons_learned.md">lessons_learned.md</a>.</p>
+<hr />
+<p align="center"><small>Jana Earth Data Nepal Pvt. Ltd © 2026 · Marketing/platform_evolution.md · 2026-02-09</small></p>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>reliability_and_operations</title>
+  <style>
+@page { size: A4; margin: 2cm; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #222; max-width: 100%; padding: 0 1em; }
+h1 { font-size: 1.6em; margin-top: 0.8em; margin-bottom: 0.4em; color: #1a3d2e; }
+h2 { font-size: 1.3em; margin-top: 0.8em; margin-bottom: 0.3em; color: #2d5a45; }
+h3 { font-size: 1.1em; margin-top: 0.6em; margin-bottom: 0.25em; }
+table { border-collapse: collapse; margin-bottom: 1em; }
+td { padding: 0.25em 0.5em; vertical-align: middle; }
+p { margin: 0.5em 0; }
+strong { font-weight: 600; }
+hr { border: none; border-top: 1px solid #ddd; margin: 1em 0; }
+small { font-size: 0.85em; color: #555; }
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="border: none;"><tr>
+<td align="left"><img src="file:///Users/willardmechem/Projects/repos/Jana%20Docs/logos/green_logo.png" alt="Jana" width="120"/></td>
+<td align="right">info@jana.earth</td>
+</tr></table>
+
+<hr />
+<h1>Reliability and Operations</h1>
+<p><em>How Jana runs ingestion pipelines, tracks jobs, and delivers data you can trust.</em></p>
+<p><strong>Sources:</strong> <a href="../operations_docs/OPENAQ_RUNBOOK.md">OPENAQ_RUNBOOK.md</a>, <a href="../data_source_docs/INGESTION_RUNBOOK.md">INGESTION_RUNBOOK.md</a>, <a href="../operations_docs/reports/OpenAQ_2024_Ingestion_Report.md">OpenAQ_2024_Ingestion_Report.md</a>, <a href="../architecture_docs/JOB_MANAGEMENT_SYSTEM.md">JOB_MANAGEMENT_SYSTEM.md</a>.</p>
+<hr />
+<h2>Unified job system</h2>
+<p>Ingestion across OpenAQ, Climate TRACE, and EDGAR is orchestrated by a <strong>single job management system</strong>:</p>
+<ul>
+<li><strong>Job definitions</strong> — Stored in the database; created via setup/migrations or the Management API.</li>
+<li><strong>Executions</strong> — Every run is tracked (status, progress, logs, results).</li>
+<li><strong>Celery + Redis</strong> — Asynchronous execution and task queue.</li>
+<li><strong>Management API</strong> — List jobs, trigger runs, inspect executions and logs, cancel running jobs.</li>
+</ul>
+<p>Jobs run in <strong>dependency order</strong> (e.g. parameters and locations before sensors, sensors before measurements). The runbooks document the exact order and checkpoints for each source.</p>
+<hr />
+<h2>Runbooks and checkpoints</h2>
+<p>We use <strong>runbooks with explicit checkpoints</strong> so that:</p>
+<ul>
+<li>Each step has a defined “verify” point with expected values.</li>
+<li>You don’t proceed to the next step if a checkpoint fails.</li>
+<li>Bulk ingestion is <strong>resumable</strong>: progress is tracked so interrupted jobs can continue from the last good state.</li>
+</ul>
+<p>OpenAQ bulk ingestion (S3 → database) follows <strong>SOP 8: Complete Year-Based S3 Bulk Ingestion</strong> in the OpenAQ runbook: clean slate, queue reset, preflight reconciliation, worker start, monitoring, and completion verification.</p>
+<hr />
+<h2>Proof point: OpenAQ 2024 ingestion</h2>
+<p>In January 2026 we completed full ingestion of OpenAQ air quality data for calendar year 2024:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Locations processed</strong></td>
+<td>16,542</td>
+</tr>
+<tr>
+<td><strong>Records inserted</strong></td>
+<td>81,995,253</td>
+</tr>
+<tr>
+<td><strong>Workers</strong></td>
+<td>20 parallel Celery workers</td>
+</tr>
+<tr>
+<td><strong>Process</strong></td>
+<td>Checkpoint-driven runbook (SOP 8); all locations verified complete</td>
+</tr>
+</tbody>
+</table>
+<p>Data quality: validation on ingest, duplicate handling via upsert, automatic retries (up to 3) on file failures. No data corruption or integrity issues detected.</p>
+<p>This demonstrates <strong>operational capacity</strong> for large-scale, year-level bulk ingestion with monitoring and verification.</p>
+<hr />
+<h2>Multi-source coverage</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Pipeline entry</th>
+<th>Job types (examples)</th>
+<th>Bulk option</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenAQ</strong></td>
+<td>Management API / Celery</td>
+<td>parameters, locations, sensors, measurements</td>
+<td>S3 bulk (recommended for full history)</td>
+</tr>
+<tr>
+<td><strong>Climate TRACE</strong></td>
+<td>Management API / Celery</td>
+<td>sectors, countries, assets, emissions</td>
+<td>Bulk packages</td>
+</tr>
+<tr>
+<td><strong>EDGAR</strong></td>
+<td>Management API / Celery</td>
+<td>national totals, grid load, temporal profiles, fast-track</td>
+<td>Bulk ZIP archives</td>
+</tr>
+</tbody>
+</table>
+<p>Raw artifacts are stored and recorded (e.g. in <code>RawArtifact</code>) for <strong>audit and lineage</strong>. For full procedures and dependency order, see the <a href="../data_source_docs/INGESTION_RUNBOOK.md">Ingestion Runbook</a> and source-specific runbooks (e.g. <a href="../operations_docs/OPENAQ_RUNBOOK.md">OPENAQ_RUNBOOK.md</a>).</p>
+<hr />
+<h2>What this means for you</h2>
+<ul>
+<li><strong>Predictable pipelines</strong> — Defined steps and checkpoints reduce operational risk.</li>
+<li><strong>Observability</strong> — Job and execution history, logs, and statistics available via API and admin.</li>
+<li><strong>Scale</strong> — Proven ability to ingest tens of millions of records with parallel workers and resumable queues.</li>
+<li><strong>Audit trail</strong> — Raw storage and execution metadata support compliance and troubleshooting.</li>
+</ul>
+<p>For implementation details and commands, use the canonical runbooks and <a href="../RESOURCE_INVENTORY.md">RESOURCE_INVENTORY.md</a>.</p>
+<hr />
+<p align="center"><small>Jana Earth Data Nepal Pvt. Ltd © 2026 · Marketing/reliability_and_operations.md · 2026-02-09</small></p>
+</body>
+</html>

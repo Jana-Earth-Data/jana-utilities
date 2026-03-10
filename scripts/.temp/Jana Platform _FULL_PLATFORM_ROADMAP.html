@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>FULL_PLATFORM_ROADMAP</title>
+  <style>
+@page { size: A4; margin: 2cm; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #222; max-width: 100%; padding: 0 1em; }
+h1 { font-size: 1.6em; margin-top: 0.8em; margin-bottom: 0.4em; color: #1a3d2e; }
+h2 { font-size: 1.3em; margin-top: 0.8em; margin-bottom: 0.3em; color: #2d5a45; }
+h3 { font-size: 1.1em; margin-top: 0.6em; margin-bottom: 0.25em; }
+table { border-collapse: collapse; margin-bottom: 1em; }
+td { padding: 0.25em 0.5em; vertical-align: middle; }
+p { margin: 0.5em 0; }
+strong { font-weight: 600; }
+hr { border: none; border-top: 1px solid #ddd; margin: 1em 0; }
+small { font-size: 0.85em; color: #555; }
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="border: none;"><tr>
+<td align="left"><img src="file:///Users/willardmechem/Projects/repos/Jana%20Docs/logos/green_logo.png" alt="Jana" width="120"/></td>
+<td align="right">info@jana.earth</td>
+</tr></table>
+
+<hr />
+<h1>Full Platform Roadmap &amp; Infrastructure Plan</h1>
+<h2>1. Vision &amp; Objectives</h2>
+<ul>
+<li>Deliver an ESG data platform capable of full historical ingestion, analytics, and extensible source onboarding.</li>
+<li>Standardize on AWS S3 with boto3 for raw/processed artifact storage across local development and cloud environments.</li>
+<li>Relocate PostgreSQL/PostGIS data to high-capacity SSD storage for development and future production parity.</li>
+<li>Provide analysts and engineers with scalable access (Jupyter, BI tools) while maintaining governance, lineage, and auditability.</li>
+</ul>
+<h2>2. Current State Snapshot</h2>
+<ul>
+<li><strong>Data Sources</strong>: OpenAQ (partially ingested), Climate TRACE (asset/emissions ingestion), EDGAR (totals/grid ingestion). Raw artifacts captured via <code>RawArtifactStore</code>.</li>
+<li><strong>Storage</strong>: Raw artifacts currently default to filesystem fallback (<code>RAW_STORAGE_BACKEND=filesystem</code>). No object store parity.</li>
+<li><strong>Database</strong>: PostgreSQL/PostGIS running in Docker containers using laptop internal storage. Limited historical data.</li>
+<li><strong>Orchestration</strong>: Celery + celery-beat handling scheduled ingestion. No global dependency orchestration.</li>
+<li><strong>Documentation &amp; Design</strong>: Data dictionary design drafted; architecture/docs refreshed.</li>
+</ul>
+<h2>3. Strategic Upgrades</h2>
+<ol>
+<li><strong>Object Storage Standardization (MinIO)</strong></li>
+<li>Deploy MinIO locally (Docker service) to emulate AWS S3 semantics.</li>
+<li>Use MinIO both for raw zone and processed zone artifacts.</li>
+<li>Leverage identical bucket structure and prefixes as production target to simplify migration.</li>
+<li><strong>PostgreSQL Storage Relocation</strong></li>
+<li>Move all Postgres data directories onto the <code>SSK SSD</code> external drive to overcome laptop disk limits.</li>
+<li>Ensure docker-compose mounts point to SSD path; configure backup/snapshot strategy.</li>
+<li><strong>Historical Ingestion Completion</strong></li>
+<li>Automate paginated backfill for OpenAQ (target multi-year) and Climate TRACE.</li>
+<li>Implement EDGAR full dataset ingestion beyond samples.</li>
+<li><strong>Analytics Enablement</strong></li>
+<li>Provision JupyterHub (or alternative) for analyst notebooks.</li>
+<li>Define read-only database roles and network policies.</li>
+<li><strong>Governance &amp; Lineage Execution</strong></li>
+<li>Implement the data dictionary schema, management APIs, and integrate ingestion lineage logging.</li>
+<li><strong>Operations &amp; Monitoring</strong></li>
+<li>Introduce observability stack (Prometheus/Grafana or equivalent) for ingestion metrics, storage usage, job health.</li>
+</ol>
+<h2>4. AWS S3 Configuration with Boto3</h2>
+<h3>4.1 Deployment</h3>
+<ul>
+<li>Use AWS S3 directly with boto3 library (no MinIO required).</li>
+<li>Primary bucket: <code>fr-eko-sources</code> for raw artifacts.</li>
+<li>Configure AWS credentials via environment variables or IAM roles.</li>
+</ul>
+<h3>4.2 Application Configuration</h3>
+<ul>
+<li>Set <code>RAW_STORAGE_BACKEND=s3</code> in environment.</li>
+<li>Configure S3 access via environment variables:
+  <code>RAW_STORAGE_S3_BUCKET=fr-eko-sources
+  RAW_STORAGE_S3_REGION=us-east-2
+  RAW_STORAGE_S3_ACCESS_KEY=&lt;AWS_ACCESS_KEY&gt;
+  RAW_STORAGE_S3_SECRET_KEY=&lt;AWS_SECRET_KEY&gt;
+  RAW_STORAGE_S3_USE_SSL=true</code></li>
+<li>The <code>storage_registry.get_raw_store()</code> uses boto3 to connect to AWS S3.</li>
+<li>Source-specific prefixes organize data: <code>openaq/raw/</code>, <code>edgar/raw/</code>, <code>climatetrace/raw/</code>, etc.</li>
+</ul>
+<h3>4.3 Validation</h3>
+<ul>
+<li>Run ingestion test and verify artifacts appear in S3 bucket via AWS Console or AWS CLI.</li>
+<li>Confirm <code>RawArtifact</code> entries store correct bucket/key references with <code>s3://</code> URIs.</li>
+<li>Update docs (<code>RAW_DATA_STORAGE_STRATEGY.md</code>, runbooks) to reflect AWS S3 usage.</li>
+</ul>
+<h2>5. PostgreSQL on SSD Plan</h2>
+<h3>5.1 Storage Preparation</h3>
+<ul>
+<li>Create directory on SSD: <code>/Volumes/SSK SSD/postgres-data</code>.</li>
+<li>Ensure correct ownership/permissions for Docker (UID/GID matching container user or use <code>chmod 770</code>).</li>
+</ul>
+<h3>5.2 Compose Configuration</h3>
+<ul>
+<li>Modify <code>docker-compose.yml</code> (or override) Postgres service:
+  <code>yaml
+  services:
+    postgres:
+      volumes:
+        - "/Volumes/SSK SSD/postgres-data:/var/lib/postgresql/data"</code></li>
+<li>For Apple Silicon, update override file as well.</li>
+<li>Stop containers, move existing data if needed (<code>docker cp</code> or <code>pg_dump/pg_restore</code>).</li>
+</ul>
+<h3>5.3 Migration Steps</h3>
+<ol>
+<li>Stop services (<code>docker-compose down</code>).</li>
+<li>Backup current database (<code>pg_dumpall</code>).</li>
+<li>Copy or restore into new SSD-mounted volume.</li>
+<li>Restart stack (<code>docker-compose up -d</code>).</li>
+<li>Verify connectivity and data integrity.</li>
+<li>Update backup scripts to target SSD location.</li>
+</ol>
+<h3>5.4 Monitoring</h3>
+<ul>
+<li>Track SSD usage; set alerts when nearing capacity.</li>
+<li>Document recovery steps in ops runbook.</li>
+</ul>
+<h2>6. Historical Ingestion Roadmap</h2>
+<ol>
+<li><strong>OpenAQ</strong></li>
+<li>Implement asynchronous pagination with checkpointing.</li>
+<li>Validate data quality per station/parameter.</li>
+<li><strong>Climate TRACE</strong></li>
+<li>Expand asset/emission ingestion to full dataset; handle rate limits.</li>
+<li>Validate cross-source mappings (e.g., country, sector).</li>
+<li><strong>EDGAR</strong></li>
+<li>Automate fetching latest releases; schedule annual updates.</li>
+<li>Support additional datasets (temporal profiles, fast-track updates).</li>
+<li><strong>Raw Artifact Retention</strong></li>
+<li>Define retention policy (keep all vs. purge after X days).</li>
+<li>Implement lifecycle management in MinIO or enforce via jobs.</li>
+</ol>
+<h2>7. Analytics &amp; User Services</h2>
+<ul>
+<li>Deploy JupyterHub (Docker) connected to Postgres and MinIO.</li>
+<li>Provide sample notebooks demonstrating unified API and direct SQL queries.</li>
+<li>Evaluate additional BI layer (Superset/Metabase) for dashboards.</li>
+<li>Enforce role-based access (read-only vs. steward vs. admin) via Postgres roles and MinIO policies.</li>
+</ul>
+<h2>8. Governance &amp; Data Dictionary Execution</h2>
+<ul>
+<li>Implement tables/migrations per <code>DATA_DICTIONARY_DESIGN.md</code>.</li>
+<li>Build DRF endpoints (<code>/api/v1/management/data-dictionary/...</code>).</li>
+<li>Wire ingestion services to log lineage (<code>lineage_events</code>).</li>
+<li>Add admin interfaces and documentation for stewards.</li>
+</ul>
+<h2>9. Observability &amp; Operations</h2>
+<ul>
+<li>Integrate metrics (Prometheus exporters) for Celery, Postgres, MinIO.</li>
+<li>Configure alerts for ingestion failures, storage utilization, and job backlog.</li>
+<li>Enhance logging with structured context (request IDs, job IDs).</li>
+<li>Establish rotation for secrets and automate <code>.env</code> management.</li>
+</ul>
+<h2>10. Execution Phases &amp; Milestones</h2>
+<h3>Phase A – Infrastructure Foundation (Weeks 1-2)</h3>
+<ul>
+<li>Deploy MinIO, reconfigure raw storage.</li>
+<li>Move Postgres data to SSD and validate operations.</li>
+<li>Update documentation (<code>README</code>, runbooks) accordingly.</li>
+</ul>
+<h3>Phase B – Ingestion Scale-Up (Weeks 3-6)</h3>
+<ul>
+<li>Complete historical backfills for OpenAQ, Climate TRACE, EDGAR.</li>
+<li>Automate scheduling and idempotent re-runs.</li>
+</ul>
+<h3>Phase C – Governance &amp; Analytics (Weeks 6-9)</h3>
+<ul>
+<li>Implement data dictionary schema &amp; APIs.</li>
+<li>Launch JupyterHub/analytics tooling.</li>
+<li>Define RBAC and user onboarding.</li>
+</ul>
+<h3>Phase D – Observability &amp; Hardening (Weeks 9-12)</h3>
+<ul>
+<li>Implement monitoring/alerting stack.</li>
+<li>Run disaster recovery drills (restore from SSD backups, MinIO snapshots).</li>
+<li>Review security posture, finalize SOPs.</li>
+</ul>
+<h2>11. Documentation &amp; Communication</h2>
+<ul>
+<li>Update <code>README.md</code> and relevant docs with MinIO/Postgres SSD configuration steps.</li>
+<li>Maintain <code>PLATFORM_STATUS</code> doc to track progress.</li>
+<li>Schedule regular stakeholder reviews (biweekly).</li>
+</ul>
+<hr />
+<p>This roadmap aligns the platform toward production-ready ingestion, storage, and analytics with minimal rework when moving from local MinIO/SSD setup to cloud infrastructure.</p>
+<hr />
+<p align="center"><small>Jana Earth Data Nepal Pvt. Ltd © 2026 · Jana Platform /FULL_PLATFORM_ROADMAP.md · 2026-02-09</small></p>
+</body>
+</html>

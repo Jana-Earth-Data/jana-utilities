@@ -1,0 +1,6 @@
+pypandoc_binary>=1.16
+python-pptx>=0.6.21
+openpyxl>=3.1.0
+fpdf2>=2.7.0
+playwright>=1.49
+markdown>=3.5

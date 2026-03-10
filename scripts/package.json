@@ -1,0 +1,14 @@
+{
+  "name": "jana-docs-scripts",
+  "version": "1.0.0",
+  "description": "Batch MD to PDF export via Puppeteer",
+  "private": true,
+  "scripts": {
+    "pdf": "node md_to_pdf_batch.js",
+    "pdf:run": "node md_to_pdf_batch.js --run"
+  },
+  "dependencies": {
+    "marked": "^15.0.0",
+    "puppeteer": "^23.0.0"
+  }
+}

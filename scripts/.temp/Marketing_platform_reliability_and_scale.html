@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>platform_reliability_and_scale</title>
+  <style>
+@page { size: A4; margin: 2cm; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #222; max-width: 100%; padding: 0 1em; }
+h1 { font-size: 1.6em; margin-top: 0.8em; margin-bottom: 0.4em; color: #1a3d2e; }
+h2 { font-size: 1.3em; margin-top: 0.8em; margin-bottom: 0.3em; color: #2d5a45; }
+h3 { font-size: 1.1em; margin-top: 0.6em; margin-bottom: 0.25em; }
+table { border-collapse: collapse; margin-bottom: 1em; }
+td { padding: 0.25em 0.5em; vertical-align: middle; }
+p { margin: 0.5em 0; }
+strong { font-weight: 600; }
+hr { border: none; border-top: 1px solid #ddd; margin: 1em 0; }
+small { font-size: 0.85em; color: #555; }
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="border: none;"><tr>
+<td align="left"><img src="file:///Users/willardmechem/Projects/repos/Jana%20Docs/logos/green_logo.png" alt="Jana" width="120"/></td>
+<td align="right">info@jana.earth</td>
+</tr></table>
+
+<hr />
+<h1>Platform Reliability and Scale</h1>
+<p><em>Why Jana is built for production: data lineage, automation, and scalable architecture.</em></p>
+<p><strong>Sources:</strong> <a href="../architecture_docs/RAW_DATA_STORAGE_STRATEGY.md">RAW_DATA_STORAGE_STRATEGY.md</a>, <a href="../architecture_docs/S3_SYNC_FRAMEWORK.md">S3_SYNC_FRAMEWORK.md</a>, <a href="../architecture_docs/JOB_MANAGEMENT_SYSTEM.md">JOB_MANAGEMENT_SYSTEM.md</a>, <a href="../architecture_docs/DATA_DICTIONARY_DESIGN.md">DATA_DICTIONARY_DESIGN.md</a>, <a href="../architecture_docs/REDIS_ARCHITECTURE.md">REDIS_ARCHITECTURE.md</a>, <a href="../architecture_docs/DATA_SOURCE_PLATFORM_ARCHITECTURE.md">DATA_SOURCE_PLATFORM_ARCHITECTURE.md</a>, <a href="../development_docs/DESIGN_GUIDELINES.md">DESIGN_GUIDELINES.md</a>.</p>
+<hr />
+<h2>Data lineage and raw storage</h2>
+<ul>
+<li><strong>Single raw zone</strong> — Source files (CSV, JSON, ZIP, etc.) are stored in a project-controlled store (e.g. S3) before processing. This gives an <strong>immutable record</strong> of what was received.</li>
+<li><strong>Audit trail</strong> — Uploads record metadata (checksum, size, timestamp, provenance). This supports <strong>reproducibility</strong>, debugging, and compliance.</li>
+<li><strong>Two-stage pattern</strong> — Data flows <strong>Source → Our storage → Database</strong>. We don’t stream directly from external APIs to the database, so network failures don’t lose progress and we can resume from our own copy.</li>
+</ul>
+<p>Where implemented, raw artifacts are linked to ingestion jobs and visible for auditing.</p>
+<hr />
+<h2>Resumable, observable ingestion</h2>
+<ul>
+<li><strong>S3 sync</strong> — Replication from external S3 (e.g. OpenAQ) to our bucket is <strong>checkpointed and resumable</strong>. Provenance is tracked so we know what has been synced.</li>
+<li><strong>Processing queues</strong> — Database-backed queues (e.g. per-location, per-year) track what’s done and what’s pending. Workers claim work in a coordinated way; restarts continue from the last state.</li>
+<li><strong>Unified job system</strong> — All ingestion runs as jobs with executions, logs, and status. You can monitor progress, inspect failures, and cancel or retry from the Management API.</li>
+</ul>
+<hr />
+<h2>Scalability and performance</h2>
+<ul>
+<li><strong>Celery + Redis</strong> — Asynchronous task execution and message brokering support <strong>parallel workers</strong> and horizontal scaling.</li>
+<li><strong>Connection pooling</strong> — PgBouncer in front of PostgreSQL allows many API and worker connections without overloading the database.</li>
+<li><strong>Caching</strong> — Redis is used for caching where appropriate, improving response times and reducing load on the database.</li>
+<li><strong>Bulk and COPY</strong> — High-volume inserts use efficient patterns (e.g. PostgreSQL COPY or bulk upserts) instead of row-by-row inserts where applicable.</li>
+</ul>
+<hr />
+<h2>Schema and data quality</h2>
+<ul>
+<li><strong>Structured data</strong> — Datasets follow a <strong>data dictionary</strong> and documented schemas. This keeps responses consistent and easier to integrate.</li>
+<li><strong>Validation</strong> — Data is validated and normalized during ingestion; quality indicators from sources are preserved where provided.</li>
+<li><strong>Design guidelines</strong> — Code and design standards support maintainability and consistent behavior across data sources.</li>
+</ul>
+<hr />
+<h2>Multi-source, one platform</h2>
+<ul>
+<li><strong>Source-agnostic pipeline</strong> — The same concepts (raw zone, job, execution, artifact) apply across OpenAQ, Climate TRACE, and EDGAR. Differences are confined to source-specific clients and tasks.</li>
+<li><strong>Unified API</strong> — One set of ESG endpoints serves all sources so clients don’t have to integrate each provider separately.</li>
+<li><strong>Environment parity</strong> — Local and staging use the same storage and job patterns as production (e.g. S3, same backends) so behavior is consistent.</li>
+</ul>
+<hr />
+<h2>Summary</h2>
+<p>Jana is built for <strong>reliability</strong> (lineage, checkpoints, resumable jobs), <strong>observability</strong> (jobs, executions, logs, artifacts), and <strong>scale</strong> (parallel workers, pooling, bulk processing). For technical details, see the linked architecture and operations docs.</p>
+<hr />
+<p align="center"><small>Jana Earth Data Nepal Pvt. Ltd © 2026 · Marketing/platform_reliability_and_scale.md · 2026-02-09</small></p>
+</body>
+</html>

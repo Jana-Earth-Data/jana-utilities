@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NEPAL_DATA_ROADMAP</title>
+  <style>
+@page { size: A4; margin: 2cm; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #222; max-width: 100%; padding: 0 1em; }
+h1 { font-size: 1.6em; margin-top: 0.8em; margin-bottom: 0.4em; color: #1a3d2e; }
+h2 { font-size: 1.3em; margin-top: 0.8em; margin-bottom: 0.3em; color: #2d5a45; }
+h3 { font-size: 1.1em; margin-top: 0.6em; margin-bottom: 0.25em; }
+table { border-collapse: collapse; margin-bottom: 1em; }
+td { padding: 0.25em 0.5em; vertical-align: middle; }
+p { margin: 0.5em 0; }
+strong { font-weight: 600; }
+hr { border: none; border-top: 1px solid #ddd; margin: 1em 0; }
+small { font-size: 0.85em; color: #555; }
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="border: none;"><tr>
+<td align="left"><img src="file:///Users/willardmechem/Projects/repos/Jana%20Docs/logos/green_logo.png" alt="Jana" width="120"/></td>
+<td align="right">info@jana.earth</td>
+</tr></table>
+
+<hr />
+<h1>Jana Environmental Data Platform</h1>
+<h2>Nepal Research &amp; Academic Partnership Roadmap</h2>
+<p><strong>For Researchers, Academics &amp; Policy Partners</strong></p>
+<hr />
+<h2>About Jana</h2>
+<p>Jana Earth Data Nepal Pvt Ltd. delivers transparent, standardized climate and environmental data through a <strong>unified API</strong> designed to accelerate climate research, strengthen policy analysis, and support evidence-based decision-making.</p>
+<p>Founded in 2025 in Kathmandu Valley, Jana eliminates the complexity of accessing multiple disparate environmental databases. <strong>One API</strong> provides seamless access to harmonized emissions, air quality, and atmospheric data—enabling researchers to focus on analysis rather than data wrangling.</p>
+<hr />
+<h2>What We Offer Today</h2>
+<h3>Live Data Platform</h3>
+<p>Jana's platform is operational with three major global environmental datasets integrated and accessible through a single API:</p>
+<table>
+<thead>
+<tr>
+<th>Data Source</th>
+<th>Description</th>
+<th>Current Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Climate TRACE</strong></td>
+<td>Satellite-verified greenhouse gas emissions at the facility level</td>
+<td>47M+ emissions records, 786,000+ assets, 26 sectors, 251 countries</td>
+</tr>
+<tr>
+<td><strong>OpenAQ</strong></td>
+<td>Historical air quality measurements from monitoring stations worldwide</td>
+<td>27,000+ locations, 104,000+ sensors, PM2.5/PM10/NO₂/O₃/SO₂/CO</td>
+</tr>
+<tr>
+<td><strong>EDGAR</strong></td>
+<td>Multi-decade gridded emissions inventories from European Commission</td>
+<td>National totals (1970-2023), 0.1° spatial grid, temporal profiles, air pollutants</td>
+</tr>
+</tbody>
+</table>
+<h3>Unified API</h3>
+<p>All data sources accessible through a <strong>single RESTful API</strong> with:</p>
+<ul>
+<li><strong>Consistent schemas</strong> — standardized field names and data types across sources</li>
+<li><strong>Unified geographic identifiers</strong> — ISO country codes, coordinates, bounding boxes</li>
+<li><strong>Flexible filtering</strong> — by country, date range, parameter, location</li>
+<li><strong>Geospatial queries</strong> — bounding box and point-radius searches</li>
+<li><strong>Cross-source analytics</strong> — correlations, trends, aggregations</li>
+<li><strong>Bulk export</strong> — JSON and CSV formats up to 100K records</li>
+</ul>
+<h4>Example API Capabilities</h4>
+<pre><code># Query air quality data for Nepal
+GET /api/v1/esg/data/?sources=openaq&amp;country_codes=NPL
+
+# Get emissions data with spatial filtering  
+GET /api/v1/esg/data/?sources=climatetrace,edgar&amp;location_bbox=80.0,26.0,88.5,30.5
+
+# Cross-source correlation analysis
+GET /api/v1/esg/correlations/?sources=openaq,edgar&amp;country_codes=NPL
+
+# Trend analysis
+GET /api/v1/esg/trends/?parameter=pm25&amp;country_codes=NPL&amp;temporal_resolution=monthly
+</code></pre>
+<h3>Python Client &amp; Notebooks</h3>
+<ul>
+<li><strong>Native Python library</strong> for seamless integration</li>
+<li><strong>Jupyter Notebook and Google Colab support</strong></li>
+<li>Pre-built analysis templates and visualization tools</li>
+<li>Example notebooks for common research workflows</li>
+</ul>
+<hr />
+<h2>Nepal Coverage in Our Platform</h2>
+<h3>Already Available</h3>
+<p>Jana's platform includes Nepal data from all three integrated sources:</p>
+<h4>From EDGAR (European Commission)</h4>
+<ul>
+<li><strong>National emissions totals</strong> (1970-2023): CO₂, CH₄, N₂O, and air pollutants</li>
+<li><strong>Gridded emissions</strong> at 0.1° × 0.1° resolution covering all of Nepal</li>
+<li><strong>Sector breakdown</strong>: Power, transport, industry, agriculture, waste, buildings</li>
+<li><strong>Temporal profiles</strong>: Monthly and weekly emissions patterns</li>
+</ul>
+<h4>From Climate TRACE</h4>
+<ul>
+<li><strong>Facility-level emissions</strong> for major sources in Nepal</li>
+<li><strong>Satellite-verified</strong> data independent of national reporting</li>
+<li><strong>Sector coverage</strong>: Power generation, manufacturing, agriculture, waste</li>
+</ul>
+<h4>From OpenAQ</h4>
+<ul>
+<li><strong>Air quality sensor data</strong> from Nepal stations in the network</li>
+<li><strong>Parameters</strong>: PM2.5, PM10, NO₂, O₃, SO₂, CO</li>
+<li><strong>Historical records</strong> with timestamps and coordinates</li>
+</ul>
+<hr />
+<h2>Research Applications</h2>
+<h3>1. Public Health Research</h3>
+<p><strong>Question:</strong> What is the health burden of air pollution in Nepal?</p>
+<p><strong>Available Data:</strong>
+- PM2.5/PM10 concentrations from OpenAQ stations
+- Population and demographic data (via integration with census data)
+- Emissions sources from Climate TRACE and EDGAR</p>
+<p><strong>Research Outputs:</strong>
+- Pollution exposure assessments
+- Health impact modeling
+- Intervention effectiveness studies</p>
+<h3>2. Climate Policy Analysis</h3>
+<p><strong>Question:</strong> Is Nepal on track to meet its NDC commitments?</p>
+<p><strong>Available Data:</strong>
+- Historical emissions trends from EDGAR (1970-2023)
+- Sector-specific emissions breakdown
+- Facility-level emissions from Climate TRACE</p>
+<p><strong>Research Outputs:</strong>
+- Gap analysis between targets and trajectory
+- Sector prioritization recommendations
+- Policy effectiveness evaluation</p>
+<h3>3. Urban Air Quality Management</h3>
+<p><strong>Question:</strong> What drives air pollution in Kathmandu Valley?</p>
+<p><strong>Available Data:</strong>
+- Station-level measurements from OpenAQ
+- Industrial and transport emissions from EDGAR grids
+- Facility emissions from Climate TRACE</p>
+<p><strong>Research Outputs:</strong>
+- Source apportionment studies
+- Seasonal pattern analysis
+- Intervention scenario modeling</p>
+<h3>4. Cross-Border Pollution Studies</h3>
+<p><strong>Question:</strong> How does transboundary pollution affect Nepal?</p>
+<p><strong>Available Data:</strong>
+- Regional emissions from EDGAR grids (Nepal + India border regions)
+- Air quality data from stations in Terai and Kathmandu
+- Temporal patterns for seasonal analysis</p>
+<p><strong>Research Outputs:</strong>
+- Attribution of pollution sources
+- Regional cooperation frameworks
+- Impact quantification</p>
+<hr />
+<h2>Nepal-Specific Data Expansion (Roadmap)</h2>
+<p>Beyond our current global datasets, we are exploring integration of Nepal-specific sources:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Data Type</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nepal DoE AQMS</td>
+<td>Government air quality stations (~27-30)</td>
+<td>Exploring integration</td>
+</tr>
+<tr>
+<td>ICIMOD Air Quality Watch</td>
+<td>Regional HKH data</td>
+<td>Exploring integration</td>
+</tr>
+<tr>
+<td>Nepal DHM</td>
+<td>Weather and climate data</td>
+<td>Requires outreach</td>
+</tr>
+<tr>
+<td>Open Data Nepal</td>
+<td>629+ datasets across sectors</td>
+<td>Available for integration</td>
+</tr>
+<tr>
+<td>Open SDG Nepal</td>
+<td>SDG indicator data</td>
+<td>Available</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Partnership Interests</h2>
+<h3>For Universities</h3>
+<p>We are interested in exploring collaboration with Nepali universities:</p>
+<table>
+<thead>
+<tr>
+<th>Collaboration Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Research Collaboration</strong></td>
+<td>Joint analysis using integrated environmental data</td>
+</tr>
+<tr>
+<td><strong>Student Projects</strong></td>
+<td>Supporting thesis and capstone projects with data access</td>
+</tr>
+<tr>
+<td><strong>Data Contribution</strong></td>
+<td>Incorporating university research datasets</td>
+</tr>
+<tr>
+<td><strong>Validation Studies</strong></td>
+<td>Ground-truth validation of satellite-derived data</td>
+</tr>
+</tbody>
+</table>
+<h3>For Government Agencies</h3>
+<table>
+<thead>
+<tr>
+<th>Collaboration Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data Integration</strong></td>
+<td>Working with official datasets</td>
+</tr>
+<tr>
+<td><strong>Policy Support</strong></td>
+<td>Data-driven policy analysis</td>
+</tr>
+<tr>
+<td><strong>Reporting Support</strong></td>
+<td>Supporting UNFCCC and SDG reporting</td>
+</tr>
+</tbody>
+</table>
+<h3>For International Organizations</h3>
+<table>
+<thead>
+<tr>
+<th>Partner Type</th>
+<th>Potential Collaboration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ICIMOD</strong></td>
+<td>Regional HKH data, research collaboration</td>
+</tr>
+<tr>
+<td><strong>World Bank</strong></td>
+<td>Development indicator applications</td>
+</tr>
+<tr>
+<td><strong>WHO</strong></td>
+<td>Health impact assessment methodologies</td>
+</tr>
+<tr>
+<td><strong>ADB</strong></td>
+<td>Climate resilience research</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Data Quality &amp; Methodology</h2>
+<h3>Our Approach</h3>
+<ul>
+<li><strong>Provenance Tracking:</strong> Every record traceable to original source</li>
+<li><strong>Quality Documentation:</strong> Outliers, gaps, and limitations documented</li>
+<li><strong>Attribution:</strong> Full credit to data providers (Climate TRACE, OpenAQ, EDGAR)</li>
+<li><strong>Standard Formats:</strong> Interoperable JSON/CSV with consistent schemas</li>
+</ul>
+<h3>Data Attribution</h3>
+<p>Jana aggregates and harmonizes data from leading global environmental data providers:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Provider</th>
+<th>License</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Climate TRACE</td>
+<td>climatetrace.org</td>
+<td>Open data</td>
+</tr>
+<tr>
+<td>OpenAQ</td>
+<td>openaq.org</td>
+<td>CC BY 4.0</td>
+</tr>
+<tr>
+<td>EDGAR</td>
+<td>European Commission JRC</td>
+<td>Open data</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Why Nepal?</h2>
+<p>Nepal faces unique environmental challenges that demand better data:</p>
+<ul>
+<li><strong>Kathmandu Valley</strong> ranks among the world's most polluted urban areas</li>
+<li><strong>Climate vulnerability</strong> across 77 districts—50+ classified as moderately-to-highly vulnerable</li>
+<li><strong>Cross-border pollution</strong> from India affects the Terai region</li>
+<li><strong>Rapid urbanization</strong> outpacing environmental monitoring capacity</li>
+<li><strong>Data fragmentation</strong> across government, NGOs, and international sources</li>
+</ul>
+<p>Jana's unified platform addresses this fragmentation by providing a single point of access to harmonized global environmental data—with Nepal-specific enhancements planned.</p>
+<hr />
+<h2>Get in Touch</h2>
+<p>If you are interested in discussing Nepal environmental data research collaboration, we welcome the conversation.</p>
+<p><strong>Topics we'd like to discuss:</strong>
+- Your research data needs for Nepal
+- Access to our current platform
+- Collaboration frameworks
+- Feedback on this roadmap</p>
+<hr />
+<h2>Appendix: Platform Technical Details</h2>
+<h3>API Endpoints Overview</h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/v1/esg/data/</code></td>
+<td>Unified environmental data from all sources</td>
+</tr>
+<tr>
+<td><code>/api/v1/esg/parameters/</code></td>
+<td>Available parameters across sources</td>
+</tr>
+<tr>
+<td><code>/api/v1/esg/sectors/</code></td>
+<td>Emissions sectors (Climate TRACE, EDGAR)</td>
+</tr>
+<tr>
+<td><code>/api/v1/esg/locations/</code></td>
+<td>Unified location data</td>
+</tr>
+<tr>
+<td><code>/api/v1/esg/aggregations/</code></td>
+<td>Temporal aggregations (hourly/daily/monthly)</td>
+</tr>
+<tr>
+<td><code>/api/v1/esg/trends/</code></td>
+<td>Trend analysis and forecasting</td>
+</tr>
+<tr>
+<td><code>/api/v1/esg/correlations/</code></td>
+<td>Cross-source correlation analysis</td>
+</tr>
+<tr>
+<td><code>/api/v1/esg/export/</code></td>
+<td>Bulk data export (JSON/CSV)</td>
+</tr>
+</tbody>
+</table>
+<h3>Source-Specific APIs</h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Endpoints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenAQ</strong></td>
+<td><code>/api/v1/data-sources/openaq/locations/</code>, <code>sensors/</code>, <code>measurements/</code>, <code>parameters/</code></td>
+</tr>
+<tr>
+<td><strong>Climate TRACE</strong></td>
+<td><code>/api/v1/data-sources/climatetrace/sectors/</code>, <code>countries/</code>, <code>assets/</code>, <code>emissions/</code></td>
+</tr>
+<tr>
+<td><strong>EDGAR</strong></td>
+<td><code>/api/v1/data-sources/edgar/country-totals/</code>, <code>grid-emissions/</code>, <code>temporal-profiles/</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Query Capabilities</h3>
+<ul>
+<li><strong>Geographic filtering:</strong> Country codes, bounding boxes, point-radius</li>
+<li><strong>Temporal filtering:</strong> Date ranges, specific parameters</li>
+<li><strong>Pagination:</strong> Offset-based with configurable limits</li>
+<li><strong>Output formats:</strong> JSON (default), GeoJSON, CSV export</li>
+</ul>
+<hr />
+<p><em>This roadmap represents our vision and plans, which may evolve based on data availability, partnerships, and research priorities.</em></p>
+<hr />
+<p><strong>Jana Earth Data Nepal Pvt Ltd.</strong> · Kathmandu Valley, Nepal · Established 2025</p>
+<p><em>Advancing climate intelligence through open data, rigorous methodology, and collaborative research.</em></p>
+<hr />
+<p align="center"><small>Jana Earth Data Nepal Pvt. Ltd © 2026 · Nepal Climate Research/NEPAL_DATA_ROADMAP.md · 2026-02-09</small></p>
+</body>
+</html>

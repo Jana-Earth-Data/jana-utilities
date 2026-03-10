@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>platform_overview</title>
+  <style>
+@page { size: A4; margin: 2cm; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #222; max-width: 100%; padding: 0 1em; }
+h1 { font-size: 1.6em; margin-top: 0.8em; margin-bottom: 0.4em; color: #1a3d2e; }
+h2 { font-size: 1.3em; margin-top: 0.8em; margin-bottom: 0.3em; color: #2d5a45; }
+h3 { font-size: 1.1em; margin-top: 0.6em; margin-bottom: 0.25em; }
+table { border-collapse: collapse; margin-bottom: 1em; }
+td { padding: 0.25em 0.5em; vertical-align: middle; }
+p { margin: 0.5em 0; }
+strong { font-weight: 600; }
+hr { border: none; border-top: 1px solid #ddd; margin: 1em 0; }
+small { font-size: 0.85em; color: #555; }
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="border: none;"><tr>
+<td align="left"><img src="file:///Users/willardmechem/Projects/repos/Jana%20Docs/logos/green_logo.png" alt="Jana" width="120"/></td>
+<td align="right">info@jana.earth</td>
+</tr></table>
+
+<hr />
+<h1>Jana Platform Overview</h1>
+<p><em>Short overview for marketing, websites, and sales. For full technical detail see <a href="../../ARCHITECTURE.md">ARCHITECTURE.md</a> and <a href="../../README.md">README.md</a>.</em></p>
+<hr />
+<h2>What Is Jana?</h2>
+<p><strong>Jana</strong> is an <strong>ESG alternative data platform</strong> that aggregates, normalizes, and serves environmental data from multiple authoritative sources through a <strong>unified API</strong>.</p>
+<ul>
+<li><strong>Air quality</strong> — OpenAQ (ground-level measurements)</li>
+<li><strong>GHG emissions</strong> — Climate TRACE (asset-level) and EDGAR (global modeled)</li>
+<li><strong>One API</strong> — Cross-source queries, correlations, and consistent access</li>
+</ul>
+<hr />
+<h2>Key Capabilities</h2>
+<ul>
+<li><strong>Unified API</strong> — One set of endpoints for air quality and emissions; no need to integrate each source separately.</li>
+<li><strong>Cross-source analysis</strong> — Combine sensor data with facility and grid emissions (spatial and temporal).</li>
+<li><strong>Enterprise-ready</strong> — PostgreSQL + PostGIS, scalable ingestion, and clear data lineage.</li>
+<li><strong>Developer-friendly</strong> — REST API, OpenAPI spec, Python SDK, and standard tooling (e.g. Postman).</li>
+</ul>
+<hr />
+<h2>Technology Highlights</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runtime</td>
+<td>Python 3.11 / Django 5.x</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>PostgreSQL 16 + PostGIS</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Django REST Framework, OpenAPI 3</td>
+</tr>
+<tr>
+<td>Task queue</td>
+<td>Celery + Redis</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>AWS S3 (raw artifacts)</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Docker Compose</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Who It’s For</h2>
+<ul>
+<li><strong>ESG and sustainability teams</strong> — Reporting, compliance, and risk.</li>
+<li><strong>Investors and asset managers</strong> — Portfolio and facility-level emissions and air quality.</li>
+<li><strong>Developers and data teams</strong> — APIs and integrations for apps and analytics.</li>
+<li><strong>Researchers and policy</strong> — Standardized, multi-source environmental data.</li>
+</ul>
+<hr />
+<h2>Infrastructure at a Glance</h2>
+<ul>
+<li><strong>Containers:</strong> Database (PostgreSQL + PostGIS), PgBouncer, Redis, web app, Celery workers and beat, Flower (monitoring), pgAdmin.</li>
+<li><strong>Storage:</strong> AWS S3 for raw artifacts and synced source data (e.g. OpenAQ archive); project-controlled buckets for lineage and resumable ingestion.</li>
+<li><strong>Orchestration:</strong> Docker Compose for local and deployment; Celery for async jobs and bulk ingestion with parallel workers.</li>
+</ul>
+<p>For a full resource list see <a href="../RESOURCE_INVENTORY.md">RESOURCE_INVENTORY.md</a>.</p>
+<hr />
+<p><em>Source: <a href="../../README.md">README.md</a>, <a href="../../ARCHITECTURE.md">ARCHITECTURE.md</a>, <a href="../RESOURCE_INVENTORY.md">RESOURCE_INVENTORY.md</a>.</em></p>
+<hr />
+<p align="center"><small>Jana Earth Data Nepal Pvt. Ltd © 2026 · Marketing/platform_overview.md · 2026-02-09</small></p>
+</body>
+</html>

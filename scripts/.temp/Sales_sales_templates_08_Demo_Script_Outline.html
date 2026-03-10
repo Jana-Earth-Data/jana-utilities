@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>08_Demo_Script_Outline</title>
+  <style>
+@page { size: A4; margin: 2cm; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #222; max-width: 100%; padding: 0 1em; }
+h1 { font-size: 1.6em; margin-top: 0.8em; margin-bottom: 0.4em; color: #1a3d2e; }
+h2 { font-size: 1.3em; margin-top: 0.8em; margin-bottom: 0.3em; color: #2d5a45; }
+h3 { font-size: 1.1em; margin-top: 0.6em; margin-bottom: 0.25em; }
+table { border-collapse: collapse; margin-bottom: 1em; }
+td { padding: 0.25em 0.5em; vertical-align: middle; }
+p { margin: 0.5em 0; }
+strong { font-weight: 600; }
+hr { border: none; border-top: 1px solid #ddd; margin: 1em 0; }
+small { font-size: 0.85em; color: #555; }
+</style>
+</head>
+<body>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="border: none;"><tr>
+<td align="left"><img src="file:///Users/willardmechem/Projects/repos/Jana%20Docs/logos/green_logo.png" alt="Jana" width="120"/></td>
+<td align="right">info@jana.earth</td>
+</tr></table>
+
+<hr />
+<h1>Jana Earth Data - Product Demo Script</h1>
+<h2>15-Minute Platform Demonstration</h2>
+<hr />
+<h2>Demo Overview</h2>
+<p><strong>Duration:</strong> 15 minutes (expandable to 30 with discussion)<br />
+<strong>Format:</strong> Screen share with live platform demonstration<br />
+<strong>Goal:</strong> Show value, address use cases, invite to trial</p>
+<p><strong>Before the Demo:</strong>
+- Confirm their specific research interests (from discovery call)
+- Pre-load relevant Nepal examples in your notebook
+- Test API access and have backup screenshots ready
+- Have their organization's name and research focus noted</p>
+<hr />
+<h2>Demo Structure</h2>
+<h3>Opening (1-2 minutes)</h3>
+<p><strong>Transition from Discovery:</strong></p>
+<blockquote>
+<p>"Thanks for taking the time today. Based on our earlier conversation, I understand you're working on [their research focus] and spending significant time on [their pain point - e.g., data collection from multiple sources]. </p>
+<p>I want to show you how Jana can help with that. I'll keep this focused and leave time for questions."</p>
+</blockquote>
+<p><strong>Set Expectations:</strong></p>
+<blockquote>
+<p>"In the next 15 minutes, I'll show you:
+1. What data sources we provide
+2. How the unified API works in practice
+3. A real example using Nepal data relevant to your work</p>
+<p>Feel free to stop me with questions anytime."</p>
+</blockquote>
+<hr />
+<h3>Section 1: The Problem We Solve (2 minutes)</h3>
+<p><strong>Frame the Challenge:</strong></p>
+<blockquote>
+<p>"Today, if you want comprehensive climate data, you need to work with multiple sources—Climate TRACE for emissions, OpenAQ for air quality, EDGAR for atmospheric research. Each has:
+- Different APIs and documentation
+- Different data formats and units
+- Different geographic identifiers
+- Different update schedules</p>
+<p>Researchers tell us they spend weeks just getting data ready before analysis can begin."</p>
+</blockquote>
+<p><strong>Transition:</strong></p>
+<blockquote>
+<p>"Jana eliminates that friction. Let me show you how."</p>
+</blockquote>
+<hr />
+<h3>Section 2: Platform Overview (3 minutes)</h3>
+<p><strong>Show the Three Data Sources:</strong></p>
+<blockquote>
+<p>"Jana currently integrates three authoritative data sources:"</p>
+</blockquote>
+<p><strong>Climate TRACE:</strong></p>
+<blockquote>
+<p>"Climate TRACE provides satellite-verified greenhouse gas emissions at the facility level—over 735,000 assets globally. You can see emissions from power plants, manufacturing, agriculture, waste—down to individual facilities. Monthly updates with uncertainty quantification."</p>
+</blockquote>
+<p><em>[Show: Map or list of Nepal facilities if available]</em></p>
+<p><strong>OpenAQ:</strong></p>
+<blockquote>
+<p>"OpenAQ gives us real-time and historical air quality from over 21,000 monitoring stations worldwide. PM2.5, PM10, NO₂, ozone, SO₂, CO, black carbon—government sensors and research-grade monitors."</p>
+</blockquote>
+<p><em>[Show: Nepal/Kathmandu monitoring stations]</em></p>
+<p><strong>EDGAR:</strong></p>
+<blockquote>
+<p>"EDGAR provides the scientific baseline—multi-decade gridded inventories at 0.1° resolution. Perfect for trend analysis and validating against other sources."</p>
+</blockquote>
+<p><strong>The Key Insight:</strong></p>
+<blockquote>
+<p>"What makes Jana powerful is that these sources are unified. Same API, same data formats, same geographic identifiers. You can query emissions in one call, air quality in another, and join them for source-impact analysis—all without reformatting anything."</p>
+</blockquote>
+<hr />
+<h3>Section 3: Live Demonstration (5-6 minutes)</h3>
+<p><strong>Setup:</strong></p>
+<blockquote>
+<p>"Let me show you this in action. I'll use a Jupyter notebook since that's what most researchers are comfortable with."</p>
+</blockquote>
+<p><em>[Open pre-prepared notebook]</em></p>
+<h4>Demo 3A: Simple Query - Kathmandu Air Quality</h4>
+<pre><code class="language-python"># Show: Basic OpenAQ query for Kathmandu
+from jana import JanaClient
+
+client = JanaClient(api_key=&quot;demo_key&quot;)
+
+# Get PM2.5 for Kathmandu
+pm25_data = client.openaq.query(
+    location=&quot;Kathmandu&quot;,
+    parameter=&quot;pm25&quot;,
+    date_from=&quot;2024-01-01&quot;,
+    date_to=&quot;2024-12-31&quot;
+)
+
+# Show the data structure
+pm25_data.head()
+</code></pre>
+<p><strong>Narrate:</strong></p>
+<blockquote>
+<p>"Notice how simple this is—location, parameter, date range. The response comes back in a consistent format. Let me visualize this..."</p>
+</blockquote>
+<p><em>[Show: Time series chart of Kathmandu PM2.5]</em></p>
+<blockquote>
+<p>"You can see the seasonal patterns—winter peaks, monsoon improvements. This is analysis-ready data in seconds."</p>
+</blockquote>
+<h4>Demo 3B: Nepal Emissions Query</h4>
+<pre><code class="language-python"># Show: Climate TRACE query for Nepal
+nepal_emissions = client.climatetrace.query(
+    country=&quot;Nepal&quot;,
+    sector=&quot;all&quot;,
+    year=2023
+)
+
+# Show by sector
+nepal_emissions.groupby('sector').sum()
+</code></pre>
+<p><strong>Narrate:</strong></p>
+<blockquote>
+<p>"Now let's look at emissions. Same API, same format. Here are Nepal's emissions by sector from Climate TRACE."</p>
+</blockquote>
+<p><em>[Show: Bar chart or table of Nepal emissions by sector]</em></p>
+<blockquote>
+<p>"This is satellite-verified data—independent of government reporting. Very useful for NDC verification."</p>
+</blockquote>
+<h4>Demo 3C: Combined Analysis (Nepal-Specific)</h4>
+<pre><code class="language-python"># Show: Cross-source analysis
+# Example: Correlate emissions sources with nearby air quality
+
+# This demonstrates the power of unified data
+nearby_sources = client.climatetrace.query(
+    location_radius={&quot;lat&quot;: 27.7, &quot;lon&quot;: 85.3, &quot;radius_km&quot;: 50}
+)
+
+nearby_aq = client.openaq.query(
+    location_radius={&quot;lat&quot;: 27.7, &quot;lon&quot;: 85.3, &quot;radius_km&quot;: 50}
+)
+
+# Join and analyze...
+</code></pre>
+<p><strong>Narrate:</strong></p>
+<blockquote>
+<p>"Here's where Jana's integration really shines. I can query emissions sources within 50km of Kathmandu, then pull air quality stations in the same area. Now I can start analyzing the relationship between sources and measured pollution."</p>
+<p>"This kind of cross-source analysis would normally require days of data preparation. With Jana, it's a few lines of code."</p>
+</blockquote>
+<hr />
+<h3>Section 4: Connecting to Their Use Case (2 minutes)</h3>
+<p><strong>Personalize:</strong></p>
+<blockquote>
+<p>"For your work on [their specific research focus], here's how I see Jana helping:</p>
+<ul>
+<li>[Specific benefit 1 - tied to their stated needs]</li>
+<li>[Specific benefit 2]</li>
+<li>[Specific benefit 3]</li>
+</ul>
+<p>Does that align with what you're looking for?"</p>
+</blockquote>
+<p><strong>Pause for Response:</strong>
+- Let them react
+- Address any immediate questions
+- Note concerns for follow-up</p>
+<hr />
+<h3>Section 5: Closing &amp; Next Steps (1-2 minutes)</h3>
+<p><strong>Summarize Value:</strong></p>
+<blockquote>
+<p>"To summarize: Jana gives you unified access to Climate TRACE, OpenAQ, and EDGAR through one API. You get:
+- Consistent formats, no data wrangling
+- Python library with Jupyter support
+- Nepal-specific examples and support
+- Substantial academic discounts"</p>
+</blockquote>
+<p><strong>Offer Trial:</strong></p>
+<blockquote>
+<p>"The best way to evaluate this is to try it with your actual use case. We offer a 30-day free trial with full access.</p>
+<p>Would you like to set that up?"</p>
+</blockquote>
+<p><strong>If Yes:</strong></p>
+<blockquote>
+<p>"Great. I'll send you the trial invitation today. We'll schedule a quick check-in for next week to see how things are going and answer any questions."</p>
+</blockquote>
+<p><strong>If Needs More Time/Discussion:</strong></p>
+<blockquote>
+<p>"I understand. Let me send you a summary of what we covered today, along with pricing information. What questions do you need answered before deciding?"</p>
+</blockquote>
+<p><strong>If Involves Others:</strong></p>
+<blockquote>
+<p>"Who else needs to be involved in this decision? I'd be happy to do a short demo for your team or department head."</p>
+</blockquote>
+<hr />
+<h2>Post-Demo Checklist</h2>
+<ul>
+<li>[ ] Send thank-you email within 2 hours</li>
+<li>[ ] Attach: Platform overview, pricing sheet, trial info</li>
+<li>[ ] Include: Summary of their stated needs and how Jana addresses them</li>
+<li>[ ] Set: Next action date in CRM</li>
+<li>[ ] Note: Any concerns or questions raised</li>
+</ul>
+<hr />
+<h2>Handling Common Questions During Demo</h2>
+<p><strong>"What about data quality?"</strong></p>
+<blockquote>
+<p>"All our data comes from authoritative sources. Climate TRACE uses satellite verification with uncertainty quantification. OpenAQ aggregates government and research-grade sensors with quality flags. EDGAR is from the European Commission's Joint Research Centre—peer-reviewed scientific methodology."</p>
+</blockquote>
+<p><strong>"Can we export data to [Excel/R/other tools]?"</strong></p>
+<blockquote>
+<p>"Yes. API responses are JSON, which can be converted to pandas DataFrames, exported to CSV, or connected to any tool that accepts standard data formats."</p>
+</blockquote>
+<p><strong>"What if I need data you don't have?"</strong></p>
+<blockquote>
+<p>"We're actively expanding our data sources. We'd love to hear what you need—it helps us prioritize. In the meantime, Jana's unified format makes it easy to add other sources alongside our data."</p>
+</blockquote>
+<p><strong>"Is there a learning curve?"</strong></p>
+<blockquote>
+<p>"If you're comfortable with Python and pandas, you'll be productive within hours. We provide example notebooks, documentation, and support to help you get started."</p>
+</blockquote>
+<p><strong>"How does pricing work?"</strong></p>
+<blockquote>
+<p>"We have three tiers—Starter, Professional, and Business—with substantial academic discounts. I'll send you the pricing sheet after this call so you can review. What's most important is finding the right fit for your needs."</p>
+</blockquote>
+<hr />
+<h2>Demo Environment Checklist</h2>
+<p><strong>Before Every Demo:</strong>
+- [ ] Test API connection (run a simple query)
+- [ ] Pre-load Nepal-specific notebooks
+- [ ] Have backup static visualizations ready
+- [ ] Check screen share settings
+- [ ] Close unnecessary tabs/applications
+- [ ] Have their name and research focus visible (for personalization)</p>
+<p><strong>Backup Plan:</strong>
+If live demo fails:
+- Walk through pre-prepared screenshots
+- Share screen of completed notebook with outputs
+- Offer to send recorded demo and schedule live follow-up</p>
+<hr />
+<h2>Demo Variations</h2>
+<h3>For University Faculty (Research Focus)</h3>
+<ul>
+<li>Emphasize: Publication support, graduate student access, research collaboration</li>
+<li>Show: Historical trend analysis, cross-border comparisons</li>
+<li>Mention: Academic pricing, partnership opportunities</li>
+</ul>
+<h3>For Policy Organizations (Policy Focus)</h3>
+<ul>
+<li>Emphasize: NDC verification, independent data, policy-ready outputs</li>
+<li>Show: Sector-level emissions, facility identification</li>
+<li>Mention: Data lineage, methodology transparency</li>
+</ul>
+<h3>For Individual Researchers (Practical Focus)</h3>
+<ul>
+<li>Emphasize: Time savings, Jupyter integration, quick start</li>
+<li>Show: Simple queries, visualization tools</li>
+<li>Mention: Starter tier, student discounts, free trial</li>
+</ul>
+<hr />
+<p><em>Last Updated: January 2026</em></p>
+<hr />
+<p align="center"><small>Jana Earth Data Nepal Pvt. Ltd © 2026 · Sales/sales_templates/08_Demo_Script_Outline.md · 2026-02-09</small></p>
+</body>
+</html>
