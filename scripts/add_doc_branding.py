@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Add logo header and copyright footer to in-scope markdown files. Excludes budget, To Do, reports, scripts, timeline, website."""
 
+import argparse
 import os
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATE = "2026-02-09"
+SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_ROOT = os.path.dirname(SCRIPTS_DIR)
+DATE = "2026-03-11"
 
 EXCLUDE_DIRS = {"budget", "To Do", "reports", "scripts", "timeline", "website"}
 EXCLUDE_FILES = {"document_inventory_20260209.md"}
@@ -36,16 +38,28 @@ def make_footer(doc_path: str) -> str:
 
 
 def main():
+    ap = argparse.ArgumentParser(description="Add logo header and copyright footer to markdown files.")
+    ap.add_argument("--root", "-r", default=DEFAULT_ROOT, help="Root directory to process (default: parent of scripts)")
+    ap.add_argument("--only", "-o", default=None, help="Only process this subdirectory (e.g. hr)")
+    args = ap.parse_args()
+    ROOT = os.path.abspath(args.root)
+    only_dir = args.only
+
     os.chdir(ROOT)
+    walk_root = os.path.join(".", only_dir) if only_dir else "."
+    if only_dir and not os.path.isdir(only_dir):
+        print(f"Directory not found: {only_dir}")
+        return
+
     count = 0
-    for dirpath, _dirnames, filenames in os.walk("."):
-        dirname = dirpath.lstrip("./")
+    for dirpath, _dirnames, filenames in os.walk(walk_root):
+        dirname = dirpath.lstrip("./").replace("\\", "/")
         if dirname and any(d in dirname.split("/") for d in EXCLUDE_DIRS):
             continue
         for name in filenames:
             if not name.endswith(".md") or name in EXCLUDE_FILES:
                 continue
-            path = os.path.join(dirpath, name).lstrip("./")
+            path = os.path.join(dirpath, name).lstrip("./").replace("\\", "/")
             full = os.path.join(ROOT, path)
             with open(full, "r", encoding="utf-8", errors="replace") as f:
                 content = f.read()
