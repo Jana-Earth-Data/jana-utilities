@@ -1,0 +1,3 @@
+# Linear API utilities
+# Currently uses Python stdlib only (urllib, json).
+# Add dependencies here as needed.
