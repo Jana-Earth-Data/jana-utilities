@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 /**
  * Batch export in-scope markdown files to PDF using Puppeteer (Chrome).
- * Same in-scope list as add_doc_branding.py (excludes budget, To Do, reports, scripts, timeline, website).
- * Usage: node md_to_pdf_batch.js [--run] [--out DIR]
+ * PDFs are written to the same folder as each source .md file.
+ * After conversion, each .md file is moved to an "md files" subfolder of its source folder.
+ * Same in-scope list as add_doc_branding.py (excludes budget, To Do, reports, scripts, timeline, website, md files).
+ * Usage: node md_to_pdf_batch.js [--run] [--root PATH] [--only DIR]
  *   --run    actually run (default is dry-run and list files)
- *   --out    output directory under repo root (default: pdf_export)
+ *   --root   root directory to process (default: parent of scripts)
+ *   --only   only process this subdirectory (e.g. hr)
  */
 
 const fs = require("fs");
@@ -14,11 +17,10 @@ const { marked } = require("marked");
 const puppeteer = require("puppeteer");
 
 const SCRIPTS_DIR = __dirname;
-const ROOT = path.resolve(SCRIPTS_DIR, "..");
+const DEFAULT_ROOT = path.resolve(SCRIPTS_DIR, "..");
 
-const EXCLUDE_DIRS = new Set(["budget", "To Do", "reports", "scripts", "timeline", "website"]);
-const EXCLUDE_FILES = new Set(["document_inventory_20260209.md"]);
-const DEFAULT_OUT = "pdf_export";
+const EXCLUDE_DIRS = new Set(["budget", "To Do", "reports", "scripts", "timeline", "website", "md files"]);
+const EXCLUDE_FILES = new Set(["document_inventory_20260209.md", "README.md"]);
 const TEMP_DIR = path.join(SCRIPTS_DIR, ".temp");
 
 // Print-friendly CSS (matches scripts/pdf_style.css intent)
@@ -36,8 +38,13 @@ hr { border: none; border-top: 1px solid #ddd; margin: 1em 0; }
 small { font-size: 0.85em; color: #555; }
 `;
 
-function getInScopeMdFiles() {
+function getInScopeMdFiles(root, onlyDir) {
   const list = [];
+  const walkRoot = onlyDir ? path.join(root, onlyDir) : root;
+  if (onlyDir && !fs.existsSync(walkRoot)) {
+    console.error("Directory not found:", onlyDir);
+    return list;
+  }
   function walk(dir) {
     let entries;
     try {
@@ -47,7 +54,7 @@ function getInScopeMdFiles() {
     }
     for (const e of entries) {
       const full = path.join(dir, e.name);
-      const rel = path.relative(ROOT, full);
+      const rel = path.relative(root, full);
       const parts = rel.split(path.sep);
       if (e.isDirectory()) {
         if (!EXCLUDE_DIRS.has(e.name)) walk(full);
@@ -57,7 +64,7 @@ function getInScopeMdFiles() {
       list.push(rel.split(path.sep).join("/"));
     }
   }
-  walk(ROOT);
+  walk(walkRoot);
   return list.sort();
 }
 
@@ -69,10 +76,10 @@ function escapeHtml(html) {
     .replace(/"/g, "&quot;");
 }
 
-async function mdToHtml(mdContent, mdPath) {
+async function mdToHtml(mdContent, mdPath, root) {
   marked.setOptions({ gfm: true, breaks: false });
   const rawHtml = await marked.parse(mdContent);
-  const logoAbs = pathToFileURL(path.join(ROOT, "logos", "green_logo.png")).href;
+  const logoAbs = pathToFileURL(path.join(root, "logos", "green_logo.png")).href;
   const html = rawHtml.replace(
     /src="[^"]*logos\/green_logo\.png"/gi,
     `src="${logoAbs}"`
@@ -97,21 +104,23 @@ function ensureDir(dir) {
 async function main() {
   const args = process.argv.slice(2);
   const doRun = args.includes("--run");
-  const outIdx = args.indexOf("--out");
-  const outDirName = outIdx >= 0 && args[outIdx + 1] ? args[outIdx + 1] : DEFAULT_OUT;
-  const outDir = path.join(ROOT, outDirName);
+  const rootIdx = args.indexOf("--root");
+  const ROOT = rootIdx >= 0 && args[rootIdx + 1]
+    ? path.resolve(args[rootIdx + 1])
+    : DEFAULT_ROOT;
+  const onlyIdx = args.indexOf("--only");
+  const onlyDir = onlyIdx >= 0 && args[onlyIdx + 1] ? args[onlyIdx + 1] : null;
 
-  const files = getInScopeMdFiles();
+  const files = getInScopeMdFiles(ROOT, onlyDir);
   console.log(`In-scope .md files: ${files.length}`);
   if (!doRun) {
-    console.log("Dry run. Pass --run to generate PDFs.");
+    console.log("Dry run. Pass --run to generate PDFs (output: same folder as source; .md moved to md files/)");
     files.slice(0, 5).forEach((f) => console.log("  ", f));
     if (files.length > 5) console.log("  ... and", files.length - 5, "more");
     return;
   }
 
   ensureDir(TEMP_DIR);
-  ensureDir(outDir);
 
   const browser = await puppeteer.launch({
     headless: true,
@@ -122,13 +131,14 @@ async function main() {
   let err = 0;
   for (const rel of files) {
     const mdPath = path.join(ROOT, rel);
-    const outPath = path.join(outDir, rel.replace(/\.md$/i, ".pdf"));
-    ensureDir(path.dirname(outPath));
+    const sourceDir = path.dirname(mdPath);
+    const outPath = path.join(sourceDir, path.basename(rel, ".md") + ".pdf");
+    const mdFilesDir = path.join(sourceDir, "md files");
 
+    const tempHtml = path.join(TEMP_DIR, rel.replace(/\//g, "_").replace(/\.md$/i, ".html"));
     try {
       const md = fs.readFileSync(mdPath, "utf8");
-      const html = await mdToHtml(md, rel);
-      const tempHtml = path.join(TEMP_DIR, rel.replace(/\//g, "_").replace(/\.md$/i, ".html"));
+      const html = await mdToHtml(md, rel, ROOT);
       fs.writeFileSync(tempHtml, html, "utf8");
 
       const page = await browser.newPage();
@@ -143,16 +153,21 @@ async function main() {
         printBackground: true,
       });
       await page.close();
-      console.log("OK:", outPath);
+
+      ensureDir(mdFilesDir);
+      fs.renameSync(mdPath, path.join(mdFilesDir, path.basename(mdPath)));
+      console.log("OK:", outPath, "(moved .md to md files/)");
       ok++;
     } catch (e) {
       console.error("FAIL:", rel, e.message);
       err++;
+    } finally {
+      if (fs.existsSync(tempHtml)) fs.unlinkSync(tempHtml);
     }
   }
 
   await browser.close();
-  console.log(`\nDone. ${ok} PDFs written to ${outDirName}/. ${err} failed.`);
+  console.log(`\nDone. ${ok} PDFs written to source folders; .md files moved to md files/ subfolders. ${err} failed.`);
   if (err) process.exit(1);
 }
 
